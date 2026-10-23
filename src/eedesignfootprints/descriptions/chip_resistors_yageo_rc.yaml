@@ -1,0 +1,228 @@
+# Chip resistor package descriptions, from the Yageo RC series datasheet.
+#
+# SOURCE. Yageo RC group datasheet, Table 1 on page 4, read 2026-08-31.
+# https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L
+#
+# The table gives L, W, H, l1 and l2 for every case size in one place, with a symmetric
+# tolerance on each. It agrees with the Vishay CRCW datasheet everywhere the two overlap.
+#
+# WHICH BAND IS THE TERMINATION LENGTH
+#
+# Figure 9 shows two termination band dimensions. `l1` is the band on the top face, where
+# the marking and the resistive element are. `l2` is the band on the bottom face, which is
+# the one that solders and therefore the one IPC consumes as T.
+#
+# `l2` is the larger of the two at every size below 0603 imperial, which is the expected
+# shape for a wrapped termination. It equals the Vishay `T1` column at 0201, and the
+# operator confirmed 0.15 mm for that size on 2026-08-31.
+#
+# HOW THIS FILE DIFFERS FROM `chip_resistors.yaml`
+#
+# `chip_resistors.yaml` carries IPC-SM-782 page 72, a generic envelope wide enough for any
+# manufacturer. This file carries one manufacturer's actual parts. Yageo is tighter almost
+# everywhere, so it produces a tighter land pattern.
+#
+# **It also produces a different IPC name at three sizes**, because the IPC plane code is
+# derived from the nominal body and the two sources disagree on that body:
+#
+# | Size | IPC-SM-782 name | Yageo name | Legacy library |
+# |---|---|---|---|
+# | 0805 | RESC2012 | RESC2013 | RESC2012 |
+# | 1206 | RESC3216 | RESC3116 | RESC3216 |
+# | 1210 | RESC3225 | RESC3126 | RESC3225 |
+# | 2010 | not generated | RESC5025 | RESC5025 |
+# | 2512 | RESC6332 | RESC6431 | RESC6431 |
+#
+# A footprint name is the identity a board design uses, so switching source is not a free
+# change. This file is selectable and `chip_resistors.yaml` remains the default.
+#
+# 2010 is included here and absent from the default file. The legacy library holds
+# `RESC5025N` with no generated counterpart, and this datasheet supplies the dimensions.
+#
+# NOT INCLUDED. The table also lists RC0075 (0201 metric), RC0100 (01005) and RC1218. None
+# is requested yet. Adding one is a copy of its table row.
+
+SMD_0201:
+  family: resistor_chip
+  ipc_class: chip_smaller_0603
+  densities: [medium, high]
+  code_imperial: "0201"
+  code_metric: "0603"
+  body_length:
+    nominal: 0.60
+    tolerance: 0.03
+  body_width:
+    nominal: 0.30
+    tolerance: 0.03
+  body_height:
+    nominal: 0.23
+    tolerance: 0.03
+  terminal_length:
+    nominal: 0.15
+    tolerance: 0.05
+  terminal_band_mm: 0.15
+  datasheet: https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L
+  notes: Yageo RC0201, Table 1. Agrees with Vishay CRCW0201 on every column.
+
+SMD_0402:
+  family: resistor_chip
+  ipc_class: chip_smaller_0603
+  densities: [medium, high]
+  code_imperial: "0402"
+  code_metric: "1005"
+  body_length:
+    nominal: 1.00
+    tolerance: 0.05
+  body_width:
+    nominal: 0.50
+    tolerance: 0.05
+  body_height:
+    nominal: 0.35
+    tolerance: 0.05
+  terminal_length:
+    nominal: 0.25
+    tolerance: 0.10
+  terminal_band_mm: 0.25
+  datasheet: https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L
+  notes: Yageo RC0402, Table 1.
+
+SMD_0603:
+  family: resistor_chip
+  ipc_class: chip_0603_and_larger
+  densities: [medium, high]
+  code_imperial: "0603"
+  code_metric: "1608"
+  body_length:
+    nominal: 1.60
+    tolerance: 0.10
+  body_width:
+    nominal: 0.80
+    tolerance: 0.10
+  body_height:
+    nominal: 0.45
+    tolerance: 0.10
+  terminal_length:
+    nominal: 0.25
+    tolerance: 0.15
+  terminal_band_mm: 0.25
+  datasheet: https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L
+  notes: Yageo RC0603, Table 1.
+
+SMD_0805:
+  family: resistor_chip
+  ipc_class: chip_0603_and_larger
+  densities: [medium, high]
+  code_imperial: "0805"
+  code_metric: "2012"
+  body_length:
+    nominal: 2.00
+    tolerance: 0.10
+  body_width:
+    nominal: 1.25
+    tolerance: 0.10
+  body_height:
+    nominal: 0.50
+    tolerance: 0.10
+  terminal_length:
+    nominal: 0.35
+    tolerance: 0.20
+  terminal_band_mm: 0.35
+  datasheet: https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L
+  notes: >-
+    Yageo RC0805, Table 1. The body is 1.25 mm wide against IPC-SM-782's 1.10 to 1.40,
+    which moves the IPC plane code from 2012 to 2013.
+
+SMD_1206:
+  family: resistor_chip
+  ipc_class: chip_0603_and_larger
+  densities: [medium, high]
+  code_imperial: "1206"
+  code_metric: "3216"
+  body_length:
+    nominal: 3.10
+    tolerance: 0.10
+  body_width:
+    nominal: 1.60
+    tolerance: 0.10
+  body_height:
+    nominal: 0.55
+    tolerance: 0.10
+  terminal_length:
+    nominal: 0.45
+    tolerance: 0.20
+  terminal_band_mm: 0.45
+  datasheet: https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L
+  notes: >-
+    Yageo RC1206, Table 1. The body is 3.10 mm long against IPC-SM-782's 3.05 to 3.35,
+    which moves the IPC plane code from 3216 to 3116.
+
+SMD_1210:
+  family: resistor_chip
+  ipc_class: chip_0603_and_larger
+  densities: [medium, high]
+  code_imperial: "1210"
+  code_metric: "3225"
+  body_length:
+    nominal: 3.10
+    tolerance: 0.10
+  body_width:
+    nominal: 2.60
+    tolerance: 0.15
+  body_height:
+    nominal: 0.55
+    tolerance: 0.10
+  terminal_length:
+    nominal: 0.50
+    tolerance: 0.20
+  terminal_band_mm: 0.50
+  datasheet: https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L
+  notes: Yageo RC1210, Table 1. Same length as 1206, wider body.
+
+SMD_2010:
+  family: resistor_chip
+  ipc_class: chip_0603_and_larger
+  densities: [medium, high]
+  code_imperial: "2010"
+  code_metric: "5025"
+  body_length:
+    nominal: 5.00
+    tolerance: 0.10
+  body_width:
+    nominal: 2.50
+    tolerance: 0.15
+  body_height:
+    nominal: 0.55
+    tolerance: 0.10
+  terminal_length:
+    nominal: 0.55
+    tolerance: 0.20
+  terminal_band_mm: 0.55
+  datasheet: https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L
+  notes: >-
+    Yageo RC2010, Table 1. Absent from the default description file. The legacy library
+    holds RESC5025N with no generated counterpart, and this table supplies the dimensions.
+
+SMD_2512:
+  family: resistor_chip
+  ipc_class: chip_0603_and_larger
+  densities: [medium, high]
+  code_imperial: "2512"
+  code_metric: "6332"
+  body_length:
+    nominal: 6.35
+    tolerance: 0.10
+  body_width:
+    nominal: 3.10
+    tolerance: 0.15
+  body_height:
+    nominal: 0.55
+    tolerance: 0.10
+  terminal_length:
+    nominal: 0.60
+    tolerance: 0.20
+  terminal_band_mm: 0.60
+  datasheet: https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L
+  notes: >-
+    Yageo RC2512, Table 1. The body is 6.35 by 3.10 mm against IPC-SM-782's 6.15 to 6.45
+    by 3.05 to 3.35, which moves the IPC plane code from 6332 to 6431. The legacy library
+    names this size RESC6431N, so the legacy library was built to these dimensions.

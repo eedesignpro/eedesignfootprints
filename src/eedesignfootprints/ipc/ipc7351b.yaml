@@ -1,0 +1,205 @@
+# IPC-7351B land pattern classes, as data.
+#
+# TABLE_VERSION is this file's own version. It is not an IPC version. Bump the minor when
+# a class is added or removed. Bump the patch when a comment or a source note changes. A
+# change to any numeric value is a minor bump, because it changes every footprint the
+# class produces.
+#
+# SOURCE. The fillet goals and the courtyard excess are IPC-7351B table values. The
+# numbers are the standard's, not this project's, and they are transcribed rather than
+# derived. Operator approval to transcribe, 2026-08-26. Where IPC-7351B and IPC-7352
+# differ for the same package style, both classes appear and the class name says which.
+#
+# WHAT A CLASS HOLDS.
+#   toe       JT, the fillet goal beyond the outer lead edge, in mm.
+#   heel      JH, the fillet goal inside the inner lead edge, in mm.
+#   side      JS, the fillet goal beyond each lead side, in mm. May be negative.
+#   courtyard The courtyard excess beyond the land pattern extent, in mm.
+#   round_base The increment each computed dimension rounds to, in mm.
+#
+# DENSITY LEVEL. IPC names three. This file uses the IPC words, not the letters, because
+# the letters run backwards against intuition: Level A is the most material.
+#   least    Level C, minimum material, high density.
+#   nominal  Level B, median material.
+#   most     Level A, maximum material, low density.
+#
+# THIS FILE HOLDS IPC VALUES AND NOTHING ELSE. Every number below is transcribed from the
+# standard. No house value appears here except `fabrication`, which is marked.
+#
+# A density class denser than `least` would not be IPC, so it does not belong in this file.
+# A description names an IPC level and gets an IPC land pattern. `least` is the densest
+# thing this table can produce.
+#
+# HOW A CLASS IS USED. A package description names one class in its `ipc_class` field, and
+# one density level per generated variant. `pads.py` implements the three formulas:
+#
+#   Zmax = Lmin + 2*JT + sqrt(CL^2 + F^2 + P^2)
+#   Gmin = Smax - 2*JH - sqrt(CS^2 + F^2 + P^2)
+#   Xmax = Wmin + 2*JS + sqrt(CW^2 + F^2 + P^2)
+#
+# F and P are the manufacturing and placement tolerances. They belong to the fabricator,
+# not to IPC, so they live under `fabrication` below rather than inside a class.
+
+table_version: "0.4.0"
+standard: "IPC-7351B"
+
+# Fabrication tolerances, F and P in the formulas above. These are house values for one
+# contract manufacturer, and a fabricator change moves them. They are not IPC table data.
+#
+# Updated 2026-08-31 to the contract manufacturer's own figures, from 0.10 and 0.05.
+#
+# **These two numbers are the reason a generated land no longer matches KiCad's library.**
+# KiCad and the community generator both use 0.10 and 0.05, so every land here is now
+# tighter than KiCad's by design. `tests/ipc/test_against_kicad_library.py` still proves the
+# arithmetic by substituting the reference pair, so the formulas stay checked against an
+# independent implementation while the shipped output follows the real process.
+#
+# They enter all three formulas through one root-sum-square term, so they only move a size
+# whose own tolerance is small. Below 0603 imperial they dominate. At 0805 and above the
+# part tolerance swamps them and the land does not move at all.
+fabrication:
+  manufacturing_tolerance: 0.025
+  placement_tolerance: 0.035
+
+classes:
+
+  # Flat no-lead contacts. IPC-7351, February 2005, Table 3-13.
+  # Also transcribed as Table 3-15 in the community IPC-7351B table.
+  # This class does not apply to contacts pulled back from the body edge.
+  flat_no_lead:
+    style: flat_no_lead
+    standard: "IPC-7351, February 2005"
+    applies_to: "QFN with contacts flush with the body edge"
+    least:
+      toe: 0.20
+      heel: 0.00
+      side: -0.04
+      courtyard: 0.10
+    nominal:
+      toe: 0.30
+      heel: 0.00
+      side: -0.04
+      courtyard: 0.25
+    most:
+      toe: 0.40
+      heel: 0.00
+      side: -0.04
+      courtyard: 0.50
+    round_base:
+      toe: 0.05
+      heel: 0.05
+      side: 0.05
+
+  # IPC-7351B, two-terminal chip smaller than 0603 imperial (1608 metric).
+  # Applies to a chip resistor, a chip capacitor, and a chip inductor at 0402 and below.
+  chip_smaller_0603:
+    style: two_terminal_chip
+    applies_to: "Two-terminal chip, body smaller than 1.6 x 0.8 mm"
+    least:
+      toe: 0.10
+      heel: 0.00
+      side: -0.05
+      courtyard: 0.10
+    nominal:
+      toe: 0.20
+      heel: 0.00
+      side: 0.00
+      courtyard: 0.15
+    most:
+      toe: 0.30
+      heel: 0.00
+      side: 0.05
+      courtyard: 0.20
+    round_base:
+      toe: 0.02
+      heel: 0.02
+      side: 0.02
+
+  # IPC-7351B, two-terminal chip 0603 imperial (1608 metric) and larger.
+  #
+  # `most.heel` was 0.05 until 2026-08-31 and is 0.00. Every level of this class has a
+  # zero heel goal: a chip termination wraps the body end, so there is no heel to fillet
+  # against. Checked against the community generator's `ipc7351B_2terminal.yaml`, which
+  # reads 0.0 at all three levels, and against the published IPC-7351B chip table.
+  chip_0603_and_larger:
+    style: two_terminal_chip
+    applies_to: "Two-terminal chip, body 1.6 x 0.8 mm or larger"
+    least:
+      toe: 0.15
+      heel: 0.00
+      side: -0.05
+      courtyard: 0.10
+    nominal:
+      toe: 0.35
+      heel: 0.00
+      side: 0.00
+      courtyard: 0.25
+    most:
+      toe: 0.55
+      heel: 0.00
+      side: 0.05
+      courtyard: 0.50
+    round_base:
+      toe: 0.05
+      heel: 0.05
+      side: 0.05
+
+  # IPC-7351B, inward-facing flat L-lead. A molded inductor, a molded diode, a tantalum
+  # capacitor.
+  #
+  # HEEL AND TOE ARE EXCHANGED AGAINST THE IPC TABLE, DELIBERATELY. The lead end sits
+  # under the body, so the lead end takes the toe fillet goal rather than the heel goal.
+  # The reference implementation exchanges them for the same reason and records the same
+  # note. A reader comparing this block against the printed IPC table will find the two
+  # columns swapped, and that is correct here.
+  molded_l_lead_7351b:
+    style: inward_flat_l_lead
+    applies_to: "Molded inductor, molded diode, tantalum capacitor"
+    heel_toe_exchanged: true
+    least:
+      toe: 0.20
+      heel: 0.07
+      side: -0.10
+      courtyard: 0.10
+    nominal:
+      toe: 0.50
+      heel: 0.15
+      side: -0.05
+      courtyard: 0.25
+    most:
+      toe: 0.80
+      heel: 0.25
+      side: 0.01
+      courtyard: 0.50
+    round_base:
+      toe: 0.05
+      heel: 0.05
+      side: 0.05
+
+  # IPC-7352, the later standard for the same inward-facing flat L-lead style.
+  # Present so a package description can select the newer numbers explicitly. The two
+  # classes are not interchangeable, and nothing here defaults between them.
+  molded_l_lead_7352:
+    style: inward_flat_l_lead
+    standard: "IPC-7352"
+    applies_to: "Molded inductor, molded diode, tantalum capacitor"
+    heel_toe_exchanged: true
+    least:
+      toe: 0.15
+      heel: 0.00
+      side: 0.01
+      courtyard: 0.10
+    nominal:
+      toe: 0.35
+      heel: 0.00
+      side: 0.03
+      courtyard: 0.25
+    most:
+      toe: 0.55
+      heel: 0.10
+      side: 0.05
+      courtyard: 0.50
+    round_base:
+      toe: 0.01
+      heel: 0.01
+      side: 0.01

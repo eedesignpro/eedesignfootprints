@@ -1,0 +1,23 @@
+# Draft from the operator-supplied ADV7282A outline drawing, Figure 20.
+# Dimensions are millimeters. Paste settings are generator choices.
+packages:
+  ADI_ADV7282A_CP32_12:
+    body_x: {minimum: 4.90, nominal: 5.00, maximum: 5.10}
+    body_y: {minimum: 4.90, nominal: 5.00, maximum: 5.10}
+    body_height: {minimum: 0.70, nominal: 0.75, maximum: 0.80}
+    lead_length: {minimum: 0.30, nominal: 0.40, maximum: 0.50}
+    lead_width: {minimum: 0.18, nominal: 0.25, maximum: 0.30}
+    exposed_x: {minimum: 3.55, nominal: 3.60, maximum: 3.75}
+    exposed_y: {minimum: 3.55, nominal: 3.60, maximum: 3.75}
+    pitch_mm: 0.50
+    pins_x: 8
+    pins_y: 8
+    densities: [nominal]
+    datasheet: "ADV7282A datasheet, operator-supplied Figure 20, CP-32-12"
+    source_note: "Attached outline drawing dated 08-16-2010-B. Bottom view converted to top-view numbering. Exposed pad assigned 33 for draft review."
+    paste_fraction: 0.65
+    paste_columns: 3
+    paste_rows: 3
+    minimum_copper_gap_mm: 0.20
+    minimum_paste_web_mm: 0.20
+    variant: ADI-CP-32-12

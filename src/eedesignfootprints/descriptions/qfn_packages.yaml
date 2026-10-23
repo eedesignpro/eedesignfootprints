@@ -1,0 +1,3037 @@
+# Regular flush-contact QFN catalog from JEDEC and manufacturer drawings.
+# Dimensions are millimeters. Maximum-only height is a clearance bound.
+# EP copper follows maximum exposed metal. Paste coverage is a generator choice,
+# not a copy of the manufacturer's example stencil. Thermal vias are board-specific.
+packages:
+  TI_RTE0016C:
+    body_x: {nominal: 3.0, tolerance: 0.1}
+    body_y: {nominal: 3.0, tolerance: 0.1}
+    body_height: {maximum: 0.8}
+    lead_length: {minimum: 0.3, maximum: 0.5}
+    lead_width: {minimum: 0.18, maximum: 0.30}
+    exposed_x: {nominal: 1.68, tolerance: 0.07}
+    exposed_y: {nominal: 1.68, tolerance: 0.07}
+    pitch_mm: 0.5
+    pins_x: 4
+    pins_y: 4
+    densities: [nominal, least]
+    datasheet: https://www.ti.com/lit/ds/symlink/ads7128.pdf
+    source_note: "RTE0016C drawing 4219117/B 04/2022, PDF page 87. Bottom view converted to top-view numbering."
+    paste_fraction: 0.65
+    paste_columns: 1
+    paste_rows: 1
+    minimum_copper_gap_mm: 0.2
+    minimum_paste_web_mm: 0.2
+  TI_RHB0032E:
+    body_x: {nominal: 5.0, tolerance: 0.1}
+    body_y: {nominal: 5.0, tolerance: 0.1}
+    body_height: {maximum: 1.0}
+    lead_length: {minimum: 0.3, maximum: 0.5}
+    lead_width: {minimum: 0.20, maximum: 0.30}
+    exposed_x: {nominal: 3.45, tolerance: 0.1}
+    exposed_y: {nominal: 3.45, tolerance: 0.1}
+    pitch_mm: 0.5
+    pins_x: 8
+    pins_y: 8
+    densities: [nominal, least]
+    datasheet: https://www.ti.com/lit/ds/symlink/mspm0h3216.pdf
+    source_note: "RHB0032E drawing 4223442/B 08/2019, PDF page 105."
+    paste_fraction: 0.65
+    paste_columns: 3
+    paste_rows: 3
+    minimum_copper_gap_mm: 0.2
+    minimum_paste_web_mm: 0.2
+  TI_RGZ0048B:
+    body_x: {nominal: 7.0, tolerance: 0.15}
+    body_y: {nominal: 7.0, tolerance: 0.15}
+    body_height: {maximum: 1.0}
+    lead_length: {minimum: 0.3, maximum: 0.5}
+    lead_width: {minimum: 0.18, maximum: 0.30}
+    exposed_x: {nominal: 4.1, tolerance: 0.1}
+    exposed_y: {nominal: 4.1, tolerance: 0.1}
+    pitch_mm: 0.5
+    pins_x: 12
+    pins_y: 12
+    densities: [nominal, least]
+    datasheet: https://www.ti.com/lit/ds/symlink/mspm0h3216.pdf
+    source_note: "RGZ0048B drawing 4218795/B 02/2017, PDF page 97."
+    paste_fraction: 0.65
+    paste_columns: 3
+    paste_rows: 3
+    minimum_copper_gap_mm: 0.2
+    minimum_paste_web_mm: 0.2
+
+  # Generic common geometries from JEDEC MO-220K, Figure 1, zero pullback.
+  JEDEC_VEED_1:
+    body_x:
+      nominal: 3.0
+      tolerance: 0.15
+    body_y:
+      nominal: 3.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.35
+      nominal: 0.55
+      maximum: 0.75
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 0.25
+      nominal: 0.7
+      maximum: 1.25
+    exposed_y:
+      minimum: 0.25
+      nominal: 0.7
+      maximum: 1.25
+    pitch_mm: 0.5
+    pins_x: 3
+    pins_y: 3
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VEED-1, table 8A, page 12. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 1
+    paste_rows: 1
+    variant: JEDEC-VEED-1
+  JEDEC_VEED_2:
+    body_x:
+      nominal: 3.0
+      tolerance: 0.15
+    body_y:
+      nominal: 3.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.3
+      nominal: 0.4
+      maximum: 0.5
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 0.25
+      nominal: 0.7
+      maximum: 1.25
+    exposed_y:
+      minimum: 0.25
+      nominal: 0.7
+      maximum: 1.25
+    pitch_mm: 0.5
+    pins_x: 4
+    pins_y: 4
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VEED-2, table 8A, page 12. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 1
+    paste_rows: 1
+    variant: JEDEC-VEED-2
+  JEDEC_VEED_3:
+    body_x:
+      nominal: 3.0
+      tolerance: 0.15
+    body_y:
+      nominal: 3.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.35
+      nominal: 0.4
+      maximum: 0.45
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 1.5
+      nominal: 1.65
+      maximum: 1.8
+    exposed_y:
+      minimum: 1.5
+      nominal: 1.65
+      maximum: 1.8
+    pitch_mm: 0.5
+    pins_x: 3
+    pins_y: 3
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VEED-3, table 8A, page 12. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 1
+    paste_rows: 1
+    variant: JEDEC-VEED-3
+  JEDEC_VEED_4:
+    body_x:
+      nominal: 3.0
+      tolerance: 0.15
+    body_y:
+      nominal: 3.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.35
+      nominal: 0.4
+      maximum: 0.45
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 1.5
+      nominal: 1.65
+      maximum: 1.8
+    exposed_y:
+      minimum: 1.5
+      nominal: 1.65
+      maximum: 1.8
+    pitch_mm: 0.5
+    pins_x: 4
+    pins_y: 4
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VEED-4, table 8A, page 12. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 1
+    paste_rows: 1
+    variant: JEDEC-VEED-4
+  JEDEC_VEED_5:
+    body_x:
+      nominal: 3.0
+      tolerance: 0.15
+    body_y:
+      nominal: 3.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.3
+      nominal: 0.4
+      maximum: 0.5
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 1.25
+      maximum: 1.65
+    exposed_y:
+      minimum: 1.25
+      maximum: 1.65
+    pitch_mm: 0.5
+    pins_x: 3
+    pins_y: 3
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VEED-5, table 8A, page 12. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 1
+    paste_rows: 1
+    variant: JEDEC-VEED-5
+  JEDEC_VEED_6:
+    body_x:
+      nominal: 3.0
+      tolerance: 0.15
+    body_y:
+      nominal: 3.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.3
+      nominal: 0.4
+      maximum: 0.5
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 1.25
+      maximum: 1.65
+    exposed_y:
+      minimum: 1.25
+      maximum: 1.65
+    pitch_mm: 0.5
+    pins_x: 4
+    pins_y: 4
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VEED-6, table 8A, page 12. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 1
+    paste_rows: 1
+    variant: JEDEC-VEED-6
+  JEDEC_VFFD:
+    body_x:
+      nominal: 3.5
+      tolerance: 0.15
+    body_y:
+      nominal: 3.5
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.5
+      nominal: 0.55
+      maximum: 0.6
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 0.75
+      nominal: 2.0
+      maximum: 2.1
+    exposed_y:
+      minimum: 0.75
+      nominal: 2.0
+      maximum: 2.1
+    pitch_mm: 0.5
+    pins_x: 5
+    pins_y: 5
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VFFD, table 8A, page 12. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 2
+    paste_rows: 2
+    variant: JEDEC-VFFD
+  JEDEC_VGGD_1:
+    body_x:
+      nominal: 4.0
+      tolerance: 0.15
+    body_y:
+      nominal: 4.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.35
+      nominal: 0.55
+      maximum: 0.75
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 0.75
+      nominal: 1.7
+      maximum: 2.25
+    exposed_y:
+      minimum: 0.75
+      nominal: 1.7
+      maximum: 2.25
+    pitch_mm: 0.5
+    pins_x: 5
+    pins_y: 5
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VGGD-1, table 8B, page 12. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 2
+    paste_rows: 2
+    variant: JEDEC-VGGD-1
+  JEDEC_VGGD_2:
+    body_x:
+      nominal: 4.0
+      tolerance: 0.15
+    body_y:
+      nominal: 4.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.3
+      nominal: 0.4
+      maximum: 0.5
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 0.75
+      nominal: 1.7
+      maximum: 2.25
+    exposed_y:
+      minimum: 0.75
+      nominal: 1.7
+      maximum: 2.25
+    pitch_mm: 0.5
+    pins_x: 6
+    pins_y: 6
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VGGD-2, table 8B, page 12. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 2
+    paste_rows: 2
+    variant: JEDEC-VGGD-2
+  JEDEC_VGGD_4:
+    body_x:
+      nominal: 4.0
+      tolerance: 0.15
+    body_y:
+      nominal: 4.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.35
+      nominal: 0.55
+      maximum: 0.75
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 2.1
+      nominal: 2.2
+      maximum: 2.3
+    exposed_y:
+      minimum: 2.1
+      nominal: 2.2
+      maximum: 2.3
+    pitch_mm: 0.5
+    pins_x: 4
+    pins_y: 4
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VGGD-4, table 8B, page 12. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 2
+    paste_rows: 2
+    variant: JEDEC-VGGD-4
+  JEDEC_VGGD_5:
+    body_x:
+      nominal: 4.0
+      tolerance: 0.15
+    body_y:
+      nominal: 4.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.35
+      nominal: 0.4
+      maximum: 0.45
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 2.5
+      nominal: 2.65
+      maximum: 2.8
+    exposed_y:
+      minimum: 2.5
+      nominal: 2.65
+      maximum: 2.8
+    pitch_mm: 0.5
+    pins_x: 5
+    pins_y: 5
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VGGD-5, table 8C, page 13. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 2
+    paste_rows: 2
+    variant: JEDEC-VGGD-5
+  JEDEC_VGGD_6:
+    body_x:
+      nominal: 4.0
+      tolerance: 0.15
+    body_y:
+      nominal: 4.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.35
+      nominal: 0.4
+      maximum: 0.45
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 2.5
+      nominal: 2.65
+      maximum: 2.8
+    exposed_y:
+      minimum: 2.5
+      nominal: 2.65
+      maximum: 2.8
+    pitch_mm: 0.5
+    pins_x: 6
+    pins_y: 6
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VGGD-6, table 8C, page 13. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 2
+    paste_rows: 2
+    variant: JEDEC-VGGD-6
+  JEDEC_VGGD_8:
+    body_x:
+      nominal: 4.0
+      tolerance: 0.15
+    body_y:
+      nominal: 4.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.3
+      nominal: 0.4
+      maximum: 0.5
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 2.2
+      maximum: 2.6
+    exposed_y:
+      minimum: 2.2
+      maximum: 2.6
+    pitch_mm: 0.5
+    pins_x: 6
+    pins_y: 6
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VGGD-8, table 8C, page 13. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 2
+    paste_rows: 2
+    variant: JEDEC-VGGD-8
+  JEDEC_VGGD_10:
+    body_x:
+      nominal: 4.0
+      tolerance: 0.15
+    body_y:
+      nominal: 4.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.3
+      nominal: 0.4
+      maximum: 0.5
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 2.1
+      maximum: 2.6
+    exposed_y:
+      minimum: 2.1
+      maximum: 2.6
+    pitch_mm: 0.5
+    pins_x: 4
+    pins_y: 4
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VGGD-10, table 8C, page 13. Body
+      span bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 2
+    paste_rows: 2
+    variant: JEDEC-VGGD-10
+  JEDEC_VGGD_11:
+    body_x:
+      nominal: 4.0
+      tolerance: 0.15
+    body_y:
+      nominal: 4.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.3
+      nominal: 0.4
+      maximum: 0.5
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 2.1
+      maximum: 2.6
+    exposed_y:
+      minimum: 2.1
+      maximum: 2.6
+    pitch_mm: 0.5
+    pins_x: 5
+    pins_y: 5
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VGGD-11, table 8C, page 13. Body
+      span bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 2
+    paste_rows: 2
+    variant: JEDEC-VGGD-11
+  JEDEC_VGHD:
+    body_x:
+      nominal: 4.0
+      tolerance: 0.15
+    body_y:
+      nominal: 5.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.3
+      nominal: 0.4
+      maximum: 0.5
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 0.75
+      nominal: 1.7
+      maximum: 2.25
+    exposed_y:
+      minimum: 1.75
+      nominal: 2.7
+      maximum: 3.25
+    pitch_mm: 0.5
+    pins_x: 6
+    pins_y: 8
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VGHD, table 8C, page 13. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 2
+    paste_rows: 3
+    variant: JEDEC-VGHD
+  JEDEC_VGHD_1:
+    body_x:
+      nominal: 4.0
+      tolerance: 0.15
+    body_y:
+      nominal: 5.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.35
+      nominal: 0.4
+      maximum: 0.45
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 2.5
+      nominal: 2.65
+      maximum: 2.8
+    exposed_y:
+      minimum: 3.5
+      nominal: 3.65
+      maximum: 3.8
+    pitch_mm: 0.5
+    pins_x: 5
+    pins_y: 7
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VGHD-1, table 8C, page 13. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 2
+    paste_rows: 3
+    variant: JEDEC-VGHD-1
+  JEDEC_VGHD_3:
+    body_x:
+      nominal: 4.0
+      tolerance: 0.15
+    body_y:
+      nominal: 5.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.35
+      nominal: 0.4
+      maximum: 0.45
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 2.5
+      nominal: 2.65
+      maximum: 2.8
+    exposed_y:
+      minimum: 3.5
+      nominal: 3.65
+      maximum: 3.8
+    pitch_mm: 0.5
+    pins_x: 6
+    pins_y: 8
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VGHD-3, table 8D, page 13. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 2
+    paste_rows: 3
+    variant: JEDEC-VGHD-3
+  JEDEC_VHGD:
+    body_x:
+      nominal: 5.0
+      tolerance: 0.15
+    body_y:
+      nominal: 4.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.35
+      nominal: 0.55
+      maximum: 0.75
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 1.25
+      nominal: 2.7
+      maximum: 3.25
+    exposed_y:
+      minimum: 0.75
+      nominal: 1.7
+      maximum: 2.25
+    pitch_mm: 0.5
+    pins_x: 7
+    pins_y: 5
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VHGD, table 8D, page 13. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 3
+    paste_rows: 2
+    variant: JEDEC-VHGD
+  JEDEC_VHHD_2:
+    body_x:
+      nominal: 5.0
+      tolerance: 0.15
+    body_y:
+      nominal: 5.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.3
+      nominal: 0.4
+      maximum: 0.5
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 1.25
+      nominal: 2.7
+      maximum: 3.25
+    exposed_y:
+      minimum: 1.25
+      nominal: 2.7
+      maximum: 3.25
+    pitch_mm: 0.5
+    pins_x: 8
+    pins_y: 8
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VHHD-2, table 8D, page 13. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 3
+    paste_rows: 3
+    variant: JEDEC-VHHD-2
+  JEDEC_VHHD_3:
+    body_x:
+      nominal: 5.0
+      tolerance: 0.15
+    body_y:
+      nominal: 5.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.35
+      nominal: 0.4
+      maximum: 0.45
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 3.5
+      nominal: 3.65
+      maximum: 3.8
+    exposed_y:
+      minimum: 3.5
+      nominal: 3.65
+      maximum: 3.8
+    pitch_mm: 0.5
+    pins_x: 7
+    pins_y: 7
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VHHD-3, table 8D, page 13. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 3
+    paste_rows: 3
+    variant: JEDEC-VHHD-3
+  JEDEC_VHHD_4:
+    body_x:
+      nominal: 5.0
+      tolerance: 0.15
+    body_y:
+      nominal: 5.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.35
+      nominal: 0.4
+      maximum: 0.45
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 3.5
+      nominal: 3.65
+      maximum: 3.8
+    exposed_y:
+      minimum: 3.5
+      nominal: 3.65
+      maximum: 3.8
+    pitch_mm: 0.5
+    pins_x: 8
+    pins_y: 8
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VHHD-4, table 8D, page 13. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 3
+    paste_rows: 3
+    variant: JEDEC-VHHD-4
+  JEDEC_VHHD_5:
+    body_x:
+      nominal: 5.0
+      tolerance: 0.15
+    body_y:
+      nominal: 5.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.3
+      nominal: 0.4
+      maximum: 0.5
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 3.2
+      maximum: 3.7
+    exposed_y:
+      minimum: 3.2
+      maximum: 3.7
+    pitch_mm: 0.5
+    pins_x: 8
+    pins_y: 8
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VHHD-5, table 8E, page 14. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 3
+    paste_rows: 3
+    variant: JEDEC-VHHD-5
+  JEDEC_VHKD:
+    body_x:
+      nominal: 5.0
+      tolerance: 0.15
+    body_y:
+      nominal: 7.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.3
+      nominal: 0.4
+      maximum: 0.5
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 1.25
+      nominal: 2.7
+      maximum: 3.25
+    exposed_y:
+      minimum: 2.25
+      nominal: 4.7
+      maximum: 5.25
+    pitch_mm: 0.5
+    pins_x: 7
+    pins_y: 12
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VHKD, table 8E, page 14. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 3
+    paste_rows: 5
+    variant: JEDEC-VHKD
+  JEDEC_VHKD_1:
+    body_x:
+      nominal: 5.0
+      tolerance: 0.15
+    body_y:
+      nominal: 7.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.35
+      nominal: 0.4
+      maximum: 0.45
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 3.5
+      nominal: 3.65
+      maximum: 3.8
+    exposed_y:
+      minimum: 5.5
+      nominal: 5.65
+      maximum: 5.8
+    pitch_mm: 0.5
+    pins_x: 7
+    pins_y: 12
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VHKD-1, table 8E, page 14. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 3
+    paste_rows: 5
+    variant: JEDEC-VHKD-1
+  JEDEC_VJJD_1:
+    body_x:
+      nominal: 6.0
+      tolerance: 0.15
+    body_y:
+      nominal: 6.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.35
+      nominal: 0.55
+      maximum: 0.75
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 1.75
+      nominal: 3.7
+      maximum: 4.25
+    exposed_y:
+      minimum: 1.75
+      nominal: 3.7
+      maximum: 4.25
+    pitch_mm: 0.5
+    pins_x: 9
+    pins_y: 9
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VJJD-1, table 8F, page 14. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 4
+    paste_rows: 4
+    variant: JEDEC-VJJD-1
+  JEDEC_VJJD_2:
+    body_x:
+      nominal: 6.0
+      tolerance: 0.15
+    body_y:
+      nominal: 6.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.3
+      nominal: 0.4
+      maximum: 0.5
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 1.75
+      nominal: 3.7
+      maximum: 4.25
+    exposed_y:
+      minimum: 1.75
+      nominal: 3.7
+      maximum: 4.25
+    pitch_mm: 0.5
+    pins_x: 10
+    pins_y: 10
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VJJD-2, table 8F, page 14. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 4
+    paste_rows: 4
+    variant: JEDEC-VJJD-2
+  JEDEC_VJJD_4:
+    body_x:
+      nominal: 6.0
+      tolerance: 0.15
+    body_y:
+      nominal: 6.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.35
+      nominal: 0.4
+      maximum: 0.45
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 4.5
+      nominal: 4.65
+      maximum: 4.8
+    exposed_y:
+      minimum: 4.5
+      nominal: 4.65
+      maximum: 4.8
+    pitch_mm: 0.5
+    pins_x: 9
+    pins_y: 9
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VJJD-4, table 8F, page 14. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 4
+    paste_rows: 4
+    variant: JEDEC-VJJD-4
+  JEDEC_VJJD_5:
+    body_x:
+      nominal: 6.0
+      tolerance: 0.15
+    body_y:
+      nominal: 6.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.35
+      nominal: 0.4
+      maximum: 0.45
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 4.5
+      nominal: 4.65
+      maximum: 4.8
+    exposed_y:
+      minimum: 4.5
+      nominal: 4.65
+      maximum: 4.8
+    pitch_mm: 0.5
+    pins_x: 10
+    pins_y: 10
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VJJD-5, table 8F, page 14. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 4
+    paste_rows: 4
+    variant: JEDEC-VJJD-5
+  JEDEC_VJJD_8:
+    body_x:
+      nominal: 6.0
+      tolerance: 0.15
+    body_y:
+      nominal: 6.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.3
+      nominal: 0.4
+      maximum: 0.5
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 3.8
+      maximum: 4.6
+    exposed_y:
+      minimum: 3.8
+      maximum: 4.6
+    pitch_mm: 0.5
+    pins_x: 9
+    pins_y: 9
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VJJD-8, table 8F, page 14. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 4
+    paste_rows: 4
+    variant: JEDEC-VJJD-8
+  JEDEC_VKHD:
+    body_x:
+      nominal: 7.0
+      tolerance: 0.15
+    body_y:
+      nominal: 5.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.3
+      nominal: 0.4
+      maximum: 0.5
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 2.25
+      nominal: 4.7
+      maximum: 5.25
+    exposed_y:
+      minimum: 1.25
+      nominal: 2.7
+      maximum: 3.25
+    pitch_mm: 0.5
+    pins_x: 12
+    pins_y: 7
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VKHD, table 8F, page 14. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 5
+    paste_rows: 3
+    variant: JEDEC-VKHD
+  JEDEC_VKKD_1:
+    body_x:
+      nominal: 7.0
+      tolerance: 0.15
+    body_y:
+      nominal: 7.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.35
+      nominal: 0.55
+      maximum: 0.75
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 2.25
+      nominal: 4.7
+      maximum: 5.25
+    exposed_y:
+      minimum: 2.25
+      nominal: 4.7
+      maximum: 5.25
+    pitch_mm: 0.5
+    pins_x: 11
+    pins_y: 11
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VKKD-1, table 8G, page 15. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 5
+    paste_rows: 5
+    variant: JEDEC-VKKD-1
+  JEDEC_VKKD_2:
+    body_x:
+      nominal: 7.0
+      tolerance: 0.15
+    body_y:
+      nominal: 7.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.3
+      nominal: 0.4
+      maximum: 0.5
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 2.25
+      nominal: 4.7
+      maximum: 5.25
+    exposed_y:
+      minimum: 2.25
+      nominal: 4.7
+      maximum: 5.25
+    pitch_mm: 0.5
+    pins_x: 12
+    pins_y: 12
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VKKD-2, table 8G, page 15. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 5
+    paste_rows: 5
+    variant: JEDEC-VKKD-2
+  JEDEC_VKKD_3:
+    body_x:
+      nominal: 7.0
+      tolerance: 0.15
+    body_y:
+      nominal: 7.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.35
+      nominal: 0.4
+      maximum: 0.45
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 5.5
+      nominal: 5.65
+      maximum: 5.8
+    exposed_y:
+      minimum: 5.5
+      nominal: 5.65
+      maximum: 5.8
+    pitch_mm: 0.5
+    pins_x: 11
+    pins_y: 11
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VKKD-3, table 8G, page 15. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 5
+    paste_rows: 5
+    variant: JEDEC-VKKD-3
+  JEDEC_VKKD_4:
+    body_x:
+      nominal: 7.0
+      tolerance: 0.15
+    body_y:
+      nominal: 7.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.35
+      nominal: 0.4
+      maximum: 0.45
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 5.5
+      nominal: 5.65
+      maximum: 5.8
+    exposed_y:
+      minimum: 5.5
+      nominal: 5.65
+      maximum: 5.8
+    pitch_mm: 0.5
+    pins_x: 12
+    pins_y: 12
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VKKD-4, table 8G, page 15. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 5
+    paste_rows: 5
+    variant: JEDEC-VKKD-4
+  JEDEC_VLLD:
+    body_x:
+      nominal: 8.0
+      tolerance: 0.15
+    body_y:
+      nominal: 8.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.35
+      nominal: 0.4
+      maximum: 0.45
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 6.5
+      nominal: 6.65
+      maximum: 6.8
+    exposed_y:
+      minimum: 6.5
+      nominal: 6.65
+      maximum: 6.8
+    pitch_mm: 0.5
+    pins_x: 12
+    pins_y: 12
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VLLD, table 8H, page 15. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 6
+    paste_rows: 6
+    variant: JEDEC-VLLD
+  JEDEC_VLLD_2:
+    body_x:
+      nominal: 8.0
+      tolerance: 0.15
+    body_y:
+      nominal: 8.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.3
+      nominal: 0.4
+      maximum: 0.5
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 2.75
+      nominal: 5.7
+      maximum: 6.25
+    exposed_y:
+      minimum: 2.75
+      nominal: 5.7
+      maximum: 6.25
+    pitch_mm: 0.5
+    pins_x: 14
+    pins_y: 14
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VLLD-2, table 8H, page 15. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 6
+    paste_rows: 6
+    variant: JEDEC-VLLD-2
+  JEDEC_VLLD_5:
+    body_x:
+      nominal: 8.0
+      tolerance: 0.15
+    body_y:
+      nominal: 8.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.35
+      nominal: 0.4
+      maximum: 0.45
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 6.5
+      nominal: 6.65
+      maximum: 6.8
+    exposed_y:
+      minimum: 6.5
+      nominal: 6.65
+      maximum: 6.8
+    pitch_mm: 0.5
+    pins_x: 14
+    pins_y: 14
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VLLD-5, table 8H, page 15. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 6
+    paste_rows: 6
+    variant: JEDEC-VLLD-5
+  JEDEC_VMMD:
+    body_x:
+      nominal: 9.0
+      tolerance: 0.15
+    body_y:
+      nominal: 9.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.35
+      nominal: 0.4
+      maximum: 0.45
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 7.5
+      nominal: 7.65
+      maximum: 7.8
+    exposed_y:
+      minimum: 7.5
+      nominal: 7.65
+      maximum: 7.8
+    pitch_mm: 0.5
+    pins_x: 16
+    pins_y: 16
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VMMD, table 8H, page 15. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 7
+    paste_rows: 7
+    variant: JEDEC-VMMD
+  JEDEC_VMMD_4:
+    body_x:
+      nominal: 9.0
+      tolerance: 0.15
+    body_y:
+      nominal: 9.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.3
+      nominal: 0.4
+      maximum: 0.5
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 6.0
+      maximum: 7.5
+    exposed_y:
+      minimum: 6.0
+      maximum: 7.5
+    pitch_mm: 0.5
+    pins_x: 16
+    pins_y: 16
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VMMD-4, table 8I, page 16. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 7
+    paste_rows: 7
+    variant: JEDEC-VMMD-4
+  JEDEC_VNND_4:
+    body_x:
+      nominal: 10.0
+      tolerance: 0.15
+    body_y:
+      nominal: 10.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.3
+      nominal: 0.4
+      maximum: 0.5
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 5.5
+      nominal: 6.0
+      maximum: 6.5
+    exposed_y:
+      minimum: 5.5
+      nominal: 6.0
+      maximum: 6.5
+    pitch_mm: 0.5
+    pins_x: 18
+    pins_y: 18
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VNND-4, table 8I, page 16. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 6
+    paste_rows: 6
+    variant: JEDEC-VNND-4
+  JEDEC_VGGE:
+    body_x:
+      nominal: 4.0
+      tolerance: 0.1
+    body_y:
+      nominal: 4.0
+      tolerance: 0.1
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.3
+      nominal: 0.4
+      maximum: 0.5
+    lead_width:
+      minimum: 0.15
+      nominal: 0.2
+      maximum: 0.25
+    exposed_x:
+      minimum: 1.95
+      nominal: 2.1
+      maximum: 2.25
+    exposed_y:
+      minimum: 1.95
+      nominal: 2.1
+      maximum: 2.25
+    pitch_mm: 0.4
+    pins_x: 7
+    pins_y: 7
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VGGE, table 9A, page 16. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 2
+    paste_rows: 2
+    variant: JEDEC-VGGE
+  JEDEC_VHHE_1:
+    body_x:
+      nominal: 5.0
+      tolerance: 0.1
+    body_y:
+      nominal: 5.0
+      tolerance: 0.1
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.3
+      nominal: 0.4
+      maximum: 0.5
+    lead_width:
+      minimum: 0.15
+      nominal: 0.2
+      maximum: 0.25
+    exposed_x:
+      minimum: 3.45
+      nominal: 3.6
+      maximum: 3.75
+    exposed_y:
+      minimum: 3.45
+      nominal: 3.6
+      maximum: 3.75
+    pitch_mm: 0.4
+    pins_x: 10
+    pins_y: 10
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VHHE-1, table 9A, page 16. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 3
+    paste_rows: 3
+    variant: JEDEC-VHHE-1
+  JEDEC_VJJE:
+    body_x:
+      nominal: 6.0
+      tolerance: 0.1
+    body_y:
+      nominal: 6.0
+      tolerance: 0.1
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.3
+      nominal: 0.4
+      maximum: 0.5
+    lead_width:
+      minimum: 0.15
+      nominal: 0.2
+      maximum: 0.25
+    exposed_x:
+      minimum: 3.95
+      nominal: 4.1
+      maximum: 4.25
+    exposed_y:
+      minimum: 3.95
+      nominal: 4.1
+      maximum: 4.25
+    pitch_mm: 0.4
+    pins_x: 12
+    pins_y: 12
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VJJE, table 9A, page 16. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 4
+    paste_rows: 4
+    variant: JEDEC-VJJE
+  JEDEC_VJJE_1:
+    body_x:
+      nominal: 6.0
+      tolerance: 0.1
+    body_y:
+      nominal: 6.0
+      tolerance: 0.1
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.3
+      nominal: 0.4
+      maximum: 0.5
+    lead_width:
+      minimum: 0.15
+      nominal: 0.2
+      maximum: 0.25
+    exposed_x:
+      minimum: 4.45
+      nominal: 4.6
+      maximum: 4.75
+    exposed_y:
+      minimum: 4.45
+      nominal: 4.6
+      maximum: 4.75
+    pitch_mm: 0.4
+    pins_x: 12
+    pins_y: 12
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VJJE-1, table 9A, page 16. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 4
+    paste_rows: 4
+    variant: JEDEC-VJJE-1
+  JEDEC_VLLE_1:
+    body_x:
+      nominal: 8.0
+      tolerance: 0.1
+    body_y:
+      nominal: 8.0
+      tolerance: 0.1
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.3
+      nominal: 0.4
+      maximum: 0.5
+    lead_width:
+      minimum: 0.15
+      nominal: 0.2
+      maximum: 0.25
+    exposed_x:
+      minimum: 5.95
+      nominal: 6.1
+      maximum: 6.25
+    exposed_y:
+      minimum: 5.95
+      nominal: 6.1
+      maximum: 6.25
+    pitch_mm: 0.4
+    pins_x: 17
+    pins_y: 17
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VLLE-1, table 9B, page 17. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 6
+    paste_rows: 6
+    variant: JEDEC-VLLE-1
+  JEDEC_VLLE_2:
+    body_x:
+      nominal: 8.0
+      tolerance: 0.1
+    body_y:
+      nominal: 8.0
+      tolerance: 0.1
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.3
+      nominal: 0.4
+      maximum: 0.5
+    lead_width:
+      minimum: 0.15
+      nominal: 0.2
+      maximum: 0.25
+    exposed_x:
+      minimum: 6.3
+      nominal: 6.45
+      maximum: 6.6
+    exposed_y:
+      minimum: 6.3
+      nominal: 6.45
+      maximum: 6.6
+    pitch_mm: 0.4
+    pins_x: 16
+    pins_y: 16
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VLLE-2, table 9B, page 17. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 6
+    paste_rows: 6
+    variant: JEDEC-VLLE-2
+  JEDEC_VMME_1:
+    body_x:
+      nominal: 9.0
+      tolerance: 0.1
+    body_y:
+      nominal: 9.0
+      tolerance: 0.1
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.3
+      nominal: 0.4
+      maximum: 0.5
+    lead_width:
+      minimum: 0.15
+      nominal: 0.2
+      maximum: 0.25
+    exposed_x:
+      minimum: 6.95
+      nominal: 7.1
+      maximum: 7.25
+    exposed_y:
+      minimum: 6.95
+      nominal: 7.1
+      maximum: 7.25
+    pitch_mm: 0.4
+    pins_x: 19
+    pins_y: 19
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VMME-1, table 9B, page 17. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 7
+    paste_rows: 7
+    variant: JEDEC-VMME-1
+  JEDEC_VKKE:
+    body_x:
+      nominal: 7.0
+      tolerance: 0.1
+    body_y:
+      nominal: 7.0
+      tolerance: 0.1
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.3
+      nominal: 0.4
+      maximum: 0.5
+    lead_width:
+      minimum: 0.15
+      nominal: 0.2
+      maximum: 0.25
+    exposed_x:
+      minimum: 4.95
+      nominal: 5.1
+      maximum: 5.25
+    exposed_y:
+      minimum: 4.95
+      nominal: 5.1
+      maximum: 5.25
+    pitch_mm: 0.4
+    pins_x: 14
+    pins_y: 14
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VKKE, table 9B, page 17. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 5
+    paste_rows: 5
+    variant: JEDEC-VKKE
+  JEDEC_VLLE:
+    body_x:
+      nominal: 8.0
+      tolerance: 0.1
+    body_y:
+      nominal: 8.0
+      tolerance: 0.1
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.3
+      nominal: 0.4
+      maximum: 0.5
+    lead_width:
+      minimum: 0.15
+      nominal: 0.2
+      maximum: 0.25
+    exposed_x:
+      minimum: 5.95
+      nominal: 6.1
+      maximum: 6.25
+    exposed_y:
+      minimum: 5.95
+      nominal: 6.1
+      maximum: 6.25
+    pitch_mm: 0.4
+    pins_x: 16
+    pins_y: 16
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VLLE, table 9B, page 17. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 6
+    paste_rows: 6
+    variant: JEDEC-VLLE
+  JEDEC_VRRE:
+    body_x:
+      nominal: 12.0
+      tolerance: 0.1
+    body_y:
+      nominal: 12.0
+      tolerance: 0.1
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.3
+      nominal: 0.4
+      maximum: 0.5
+    lead_width:
+      minimum: 0.15
+      nominal: 0.2
+      maximum: 0.25
+    exposed_x:
+      minimum: 9.95
+      nominal: 10.1
+      maximum: 10.25
+    exposed_y:
+      minimum: 9.95
+      nominal: 10.1
+      maximum: 10.25
+    pitch_mm: 0.4
+    pins_x: 25
+    pins_y: 25
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VRRE, table 9C, page 17. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 9
+    paste_rows: 9
+    variant: JEDEC-VRRE
+  JEDEC_VGGB:
+    body_x:
+      nominal: 4
+      tolerance: 0.15
+    body_y:
+      nominal: 4
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.35
+      nominal: 0.55
+      maximum: 0.75
+    lead_width:
+      minimum: 0.25
+      nominal: 0.3
+      maximum: 0.35
+    exposed_x:
+      minimum: 0.75
+      nominal: 1.7
+      maximum: 2.25
+    exposed_y:
+      minimum: 0.75
+      nominal: 1.7
+      maximum: 2.25
+    pitch_mm: 0.8
+    pins_x: 3
+    pins_y: 3
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VGGB, table 6A, page 8. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 2
+    paste_rows: 2
+    variant: JEDEC-VGGB
+  JEDEC_VHHB:
+    body_x:
+      nominal: 5
+      tolerance: 0.15
+    body_y:
+      nominal: 5
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.35
+      nominal: 0.55
+      maximum: 0.75
+    lead_width:
+      minimum: 0.25
+      nominal: 0.3
+      maximum: 0.35
+    exposed_x:
+      minimum: 1.25
+      nominal: 2.7
+      maximum: 3.25
+    exposed_y:
+      minimum: 1.25
+      nominal: 2.7
+      maximum: 3.25
+    pitch_mm: 0.8
+    pins_x: 4
+    pins_y: 4
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VHHB, table 6A, page 8. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 3
+    paste_rows: 3
+    variant: JEDEC-VHHB
+  JEDEC_VGGC:
+    body_x:
+      nominal: 4
+      tolerance: 0.15
+    body_y:
+      nominal: 4
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.35
+      nominal: 0.55
+      maximum: 0.75
+    lead_width:
+      minimum: 0.25
+      nominal: 0.3
+      maximum: 0.35
+    exposed_x:
+      minimum: 0.75
+      nominal: 1.7
+      maximum: 2.25
+    exposed_y:
+      minimum: 0.75
+      nominal: 1.7
+      maximum: 2.25
+    pitch_mm: 0.65
+    pins_x: 4
+    pins_y: 4
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VGGC, table 7A, page 10. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 2
+    paste_rows: 2
+    variant: JEDEC-VGGC
+  JEDEC_VGGC_2:
+    body_x:
+      nominal: 4
+      tolerance: 0.15
+    body_y:
+      nominal: 4
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.35
+      nominal: 0.4
+      maximum: 0.45
+    lead_width:
+      minimum: 0.25
+      nominal: 0.3
+      maximum: 0.35
+    exposed_x:
+      minimum: 2.5
+      nominal: 2.65
+      maximum: 2.8
+    exposed_y:
+      minimum: 2.5
+      nominal: 2.65
+      maximum: 2.8
+    pitch_mm: 0.65
+    pins_x: 4
+    pins_y: 4
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VGGC-2, table 7A, page 10. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 2
+    paste_rows: 2
+    variant: JEDEC-VGGC-2
+  JEDEC_VGGC_3:
+    body_x:
+      nominal: 4
+      tolerance: 0.15
+    body_y:
+      nominal: 4
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.3
+      nominal: 0.4
+      maximum: 0.5
+    lead_width:
+      minimum: 0.25
+      nominal: 0.3
+      maximum: 0.35
+    exposed_x:
+      minimum: 2.4
+      maximum: 2.8
+    exposed_y:
+      minimum: 2.4
+      maximum: 2.8
+    pitch_mm: 0.65
+    pins_x: 4
+    pins_y: 4
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VGGC-3, table 7A, page 10. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 2
+    paste_rows: 2
+    variant: JEDEC-VGGC-3
+  JEDEC_VHHC:
+    body_x:
+      nominal: 5
+      tolerance: 0.15
+    body_y:
+      nominal: 5
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.35
+      nominal: 0.55
+      maximum: 0.75
+    lead_width:
+      minimum: 0.25
+      nominal: 0.3
+      maximum: 0.35
+    exposed_x:
+      minimum: 1.25
+      nominal: 2.7
+      maximum: 3.25
+    exposed_y:
+      minimum: 1.25
+      nominal: 2.7
+      maximum: 3.25
+    pitch_mm: 0.65
+    pins_x: 5
+    pins_y: 5
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VHHC, table 7B, page 10. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 3
+    paste_rows: 3
+    variant: JEDEC-VHHC
+  JEDEC_VHHC_1:
+    body_x:
+      nominal: 5
+      tolerance: 0.15
+    body_y:
+      nominal: 5
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.35
+      nominal: 0.4
+      maximum: 0.45
+    lead_width:
+      minimum: 0.25
+      nominal: 0.3
+      maximum: 0.35
+    exposed_x:
+      minimum: 3.5
+      nominal: 3.65
+      maximum: 3.8
+    exposed_y:
+      minimum: 3.5
+      nominal: 3.65
+      maximum: 3.8
+    pitch_mm: 0.65
+    pins_x: 6
+    pins_y: 6
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VHHC-1, table 7B, page 10. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 3
+    paste_rows: 3
+    variant: JEDEC-VHHC-1
+  JEDEC_VHHC_2:
+    body_x:
+      nominal: 5
+      tolerance: 0.15
+    body_y:
+      nominal: 5
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.35
+      nominal: 0.4
+      maximum: 0.45
+    lead_width:
+      minimum: 0.25
+      nominal: 0.3
+      maximum: 0.35
+    exposed_x:
+      minimum: 3.5
+      nominal: 3.65
+      maximum: 3.8
+    exposed_y:
+      minimum: 3.5
+      nominal: 3.65
+      maximum: 3.8
+    pitch_mm: 0.65
+    pins_x: 5
+    pins_y: 5
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VHHC-2, table 7B, page 10. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 3
+    paste_rows: 3
+    variant: JEDEC-VHHC-2
+  JEDEC_VJJC_3:
+    body_x:
+      nominal: 6
+      tolerance: 0.15
+    body_y:
+      nominal: 6
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.35
+      nominal: 0.4
+      maximum: 0.45
+    lead_width:
+      minimum: 0.25
+      nominal: 0.3
+      maximum: 0.35
+    exposed_x:
+      minimum: 4.5
+      nominal: 4.65
+      maximum: 4.8
+    exposed_y:
+      minimum: 4.5
+      nominal: 4.65
+      maximum: 4.8
+    pitch_mm: 0.65
+    pins_x: 7
+    pins_y: 7
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VJJC-3, table 7C, page 11. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 4
+    paste_rows: 4
+    variant: JEDEC-VJJC-3
+  JEDEC_VJJC_4:
+    body_x:
+      nominal: 6
+      tolerance: 0.15
+    body_y:
+      nominal: 6
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.3
+      nominal: 0.4
+      maximum: 0.5
+    lead_width:
+      minimum: 0.25
+      nominal: 0.3
+      maximum: 0.35
+    exposed_x:
+      minimum: 4
+      maximum: 4.55
+    exposed_y:
+      minimum: 4
+      maximum: 4.55
+    pitch_mm: 0.65
+    pins_x: 7
+    pins_y: 7
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VJJC-4, table 7C, page 11. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 4
+    paste_rows: 4
+    variant: JEDEC-VJJC-4
+  JEDEC_VKKC:
+    body_x:
+      nominal: 7
+      tolerance: 0.15
+    body_y:
+      nominal: 7
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.35
+      nominal: 0.55
+      maximum: 0.75
+    lead_width:
+      minimum: 0.25
+      nominal: 0.3
+      maximum: 0.35
+    exposed_x:
+      minimum: 2.25
+      nominal: 4.7
+      maximum: 5.25
+    exposed_y:
+      minimum: 2.25
+      nominal: 4.7
+      maximum: 5.25
+    pitch_mm: 0.65
+    pins_x: 8
+    pins_y: 8
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VKKC, table 7C, page 11. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 5
+    paste_rows: 5
+    variant: JEDEC-VKKC
+  JEDEC_VKKC_2:
+    body_x:
+      nominal: 7
+      tolerance: 0.15
+    body_y:
+      nominal: 7
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.35
+      nominal: 0.4
+      maximum: 0.45
+    lead_width:
+      minimum: 0.25
+      nominal: 0.3
+      maximum: 0.35
+    exposed_x:
+      minimum: 5.5
+      nominal: 5.65
+      maximum: 5.8
+    exposed_y:
+      minimum: 5.5
+      nominal: 5.65
+      maximum: 5.8
+    pitch_mm: 0.65
+    pins_x: 8
+    pins_y: 8
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VKKC-2, table 7C, page 11. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 5
+    paste_rows: 5
+    variant: JEDEC-VKKC-2
+  JEDEC_VLLC_2:
+    body_x:
+      nominal: 8
+      tolerance: 0.15
+    body_y:
+      nominal: 8
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.35
+      nominal: 0.4
+      maximum: 0.45
+    lead_width:
+      minimum: 0.25
+      nominal: 0.3
+      maximum: 0.35
+    exposed_x:
+      minimum: 6.5
+      nominal: 6.65
+      maximum: 6.8
+    exposed_y:
+      minimum: 6.5
+      nominal: 6.65
+      maximum: 6.8
+    pitch_mm: 0.65
+    pins_x: 11
+    pins_y: 11
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VLLC-2, table 7D, page 11. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm.
+    paste_fraction: 0.65
+    paste_columns: 6
+    paste_rows: 6
+    variant: JEDEC-VLLC-2
+  JEDEC_VEEE:
+    body_x:
+      nominal: 3.0
+      tolerance: 0.1
+    body_y:
+      nominal: 3.0
+      tolerance: 0.1
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.3
+      nominal: 0.4
+      maximum: 0.5
+    lead_width:
+      minimum: 0.15
+      nominal: 0.2
+      maximum: 0.25
+    exposed_x:
+      minimum: 0.95
+      nominal: 1.1
+      maximum: 1.25
+    exposed_y:
+      minimum: 0.95
+      nominal: 1.1
+      maximum: 1.25
+    pitch_mm: 0.4
+    pins_x: 5
+    pins_y: 5
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VEEE, table 9A, page 16. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm. This variant permits a 0.10 mm minimum peripheral copper gap. IPC pad formulas remain
+      unchanged.
+    paste_fraction: 0.65
+    paste_columns: 1
+    paste_rows: 1
+    variant: JEDEC-VEEE
+    minimum_pad_gap_mm: 0.1
+  JEDEC_VLLC_4:
+    body_x:
+      nominal: 8
+      tolerance: 0.15
+    body_y:
+      nominal: 8
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.3
+      nominal: 0.4
+      maximum: 0.5
+    lead_width:
+      minimum: 0.25
+      nominal: 0.3
+      maximum: 0.35
+    exposed_x:
+      minimum: 6.3
+      nominal: 6.45
+      maximum: 6.6
+    exposed_y:
+      minimum: 6.3
+      nominal: 6.45
+      maximum: 6.6
+    pitch_mm: 0.65
+    pins_x: 11
+    pins_y: 11
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, Figure 1 flush contacts, VLLC-4, table 7D, page 11. Body span
+      bounds derive from opposed surface profile aaa. EP and contact bounds are coupled by K minimum
+      0.20 mm. This variant permits a 0.10 mm minimum peripheral copper gap. IPC pad formulas remain
+      unchanged.
+    paste_fraction: 0.65
+    paste_columns: 6
+    paste_rows: 6
+    variant: JEDEC-VLLC-4
+    minimum_pad_gap_mm: 0.1
+  JEDEC_VCCD:
+    body_x:
+      nominal: 2.0
+      tolerance: 0.15
+    body_y:
+      nominal: 2.0
+      tolerance: 0.15
+    body_height:
+      minimum: 0.8
+      nominal: 0.9
+      maximum: 1.0
+    lead_length:
+      minimum: 0.3
+      nominal: 0.4
+      maximum: 0.5
+    lead_width:
+      minimum: 0.18
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 0.25
+      nominal: 0.55
+      maximum: 0.8
+    exposed_y:
+      minimum: 0.25
+      nominal: 0.55
+      maximum: 0.8
+    pitch_mm: 0.5
+    pins_x: 2
+    pins_y: 2
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/QFN_JEDEC_MO-220K.pdf
+    source_note: JEDEC MO-220K June 2006, VCCD, table 8A page 12. Figure 1 with zero pullback. Body
+      span bounds derive from opposed surface profile aaa. Standard small-body gap addition beyond the
+      community geometry census.
+    paste_fraction: 0.65
+    paste_columns: 1
+    paste_rows: 1
+    variant: JEDEC-VCCD
+  ADI_UDE28_05081926:
+    body_x:
+      minimum: 2.9
+      nominal: 3
+      maximum: 3.1
+    body_y:
+      minimum: 5.9
+      nominal: 6
+      maximum: 6.1
+    lead_length:
+      minimum: 0.3
+      nominal: 0.4
+      maximum: 0.5
+    lead_width:
+      minimum: 0.2
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 1.6
+      nominal: 1.7
+      maximum: 1.8
+    exposed_y:
+      minimum: 4.65
+      nominal: 4.75
+      maximum: 4.85
+    pitch_mm: 0.5
+    pins_x: 4
+    pins_y: 10
+    body_height:
+      minimum: 0.7
+      nominal: 0.75
+      maximum: 0.8
+    densities:
+    - nominal
+    - least
+    datasheet: https://mds.analog.com/api/public/content/05081926_0_UDE28.pdf
+    source_note: 05-08-1926 Rev 0, PDF page 1. Verified regular flush contacts and one centered exposed
+      pad. Source selected from provisional library demand.
+    paste_fraction: 0.65
+    paste_columns: 1
+    paste_rows: 4
+    variant: ADI-UDE28-05081926
+  ADI_UKG52_05081729:
+    body_x:
+      minimum: 6.9
+      nominal: 7
+      maximum: 7.1
+    body_y:
+      minimum: 7.9
+      nominal: 8
+      maximum: 8.1
+    lead_length:
+      minimum: 0.3
+      nominal: 0.4
+      maximum: 0.5
+    lead_width:
+      minimum: 0.2
+      nominal: 0.25
+      maximum: 0.3
+    exposed_x:
+      minimum: 5.31
+      nominal: 5.41
+      maximum: 5.51
+    exposed_y:
+      minimum: 6.35
+      nominal: 6.45
+      maximum: 6.55
+    pitch_mm: 0.5
+    pins_x: 12
+    pins_y: 14
+    body_height:
+      minimum: 0.7
+      nominal: 0.75
+      maximum: 0.8
+    densities:
+    - nominal
+    - least
+    datasheet: https://mds.analog.com/api/public/content/QFN_52_05-08-1729.pdf
+    source_note: 05-08-1729 Rev 0, PDF page 1. Verified regular flush contacts and one centered exposed
+      pad. Source selected from provisional library demand.
+    paste_fraction: 0.65
+    paste_columns: 5
+    paste_rows: 6
+    variant: ADI-UKG52-05081729
+  Infineon_LT88B_00176569:
+    body_x:
+      minimum: 9.9
+      nominal: 10
+      maximum: 10.1
+    body_y:
+      minimum: 9.9
+      nominal: 10
+      maximum: 10.1
+    lead_length:
+      minimum: 0.3
+      nominal: 0.4
+      maximum: 0.5
+    lead_width:
+      minimum: 0.15
+      nominal: 0.2
+      maximum: 0.25
+    exposed_x:
+      minimum: 5.2
+      nominal: 5.3
+      maximum: 5.4
+    exposed_y:
+      minimum: 5.2
+      nominal: 5.3
+      maximum: 5.4
+    pitch_mm: 0.4
+    pins_x: 22
+    pins_y: 22
+    body_height:
+      maximum: 1
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.infineon.com/assets/row/public/documents/24/49/infineon-hx3-usb-3-0-hub-consumer-industrial-datasheet-en.pdf
+    source_note: 001-76569 *B; datasheet001-73643 Rev *W 2026-08-13, PDF page 42. Verified regular flush
+      contacts and one centered exposed pad. Source selected from provisional library demand.
+    paste_fraction: 0.65
+    paste_columns: 5
+    paste_rows: 5
+    variant: INFINEON-LT88B-00176569
+  TI_RSM0032B_4219108B:
+    body_x:
+      minimum: 3.9
+      maximum: 4.1
+    body_y:
+      minimum: 3.9
+      maximum: 4.1
+    lead_length:
+      minimum: 0.25
+      maximum: 0.45
+    lead_width:
+      minimum: 0.15
+      maximum: 0.25
+    exposed_x:
+      minimum: 2.75
+      nominal: 2.8
+      maximum: 2.85
+    exposed_y:
+      minimum: 2.75
+      nominal: 2.8
+      maximum: 2.85
+    pitch_mm: 0.4
+    pins_x: 8
+    pins_y: 8
+    body_height:
+      maximum: 1.0
+    densities:
+    - nominal
+    - least
+    datasheet: https://www.ti.com/lit/ds/symlink/tps25750.pdf
+    source_note: RSM0032B, 4219108/B, 08/2019, PDF page76. Regular flush contacts and one centered exposed
+      pad. Missing nominal sizes use interval midpoints for the visual model.
+    paste_fraction: 0.65
+    paste_columns: 2
+    paste_rows: 2
+    variant: TI-RSM0032B
+  RASPBERRY_PI_RP2350_QFN60:
+    body_x:
+      nominal: 7.0
+      tolerance: 0.05
+    body_y:
+      nominal: 7.0
+      tolerance: 0.05
+    body_height:
+      minimum: 0.8
+      nominal: 0.85
+      maximum: 0.9
+    lead_length:
+      minimum: 0.35
+      nominal: 0.4
+      maximum: 0.45
+    lead_width:
+      minimum: 0.13
+      nominal: 0.18
+      maximum: 0.23
+    exposed_x:
+      minimum: 3.35
+      nominal: 3.4
+      maximum: 3.45
+    exposed_y:
+      minimum: 3.35
+      nominal: 3.4
+      maximum: 3.45
+    pitch_mm: 0.4
+    pins_x: 15
+    pins_y: 15
+    densities:
+    - nominal
+    - least
+    datasheet: https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf
+    source_note: RP2350 datasheet build d126e9e-clean 2025-07-29, Figure 143, PDF page 1328, printed
+      page 1327. Body span bounds derive from opposed surface profile aaa=0.05 mm. Flush contacts. Pin
+      one at upper left in top view.
+    paste_fraction: 0.65
+    paste_columns: 3
+    paste_rows: 3
+    variant: RP2350-QFN60
+  RASPBERRY_PI_RP2350_QFN80:
+    body_x:
+      nominal: 10.0
+      tolerance: 0.05
+    body_y:
+      nominal: 10.0
+      tolerance: 0.05
+    body_height:
+      minimum: 0.8
+      nominal: 0.85
+      maximum: 0.9
+    lead_length:
+      minimum: 0.35
+      nominal: 0.4
+      maximum: 0.45
+    lead_width:
+      minimum: 0.15
+      nominal: 0.2
+      maximum: 0.25
+    exposed_x:
+      minimum: 3.35
+      nominal: 3.4
+      maximum: 3.45
+    exposed_y:
+      minimum: 3.35
+      nominal: 3.4
+      maximum: 3.45
+    pitch_mm: 0.4
+    pins_x: 20
+    pins_y: 20
+    densities:
+    - nominal
+    - least
+    datasheet: https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf
+    source_note: RP2350 datasheet build d126e9e-clean 2025-07-29, Figure 145, PDF page 1330, printed
+      page 1329. Body span bounds derive from opposed surface profile aaa=0.05 mm. Flush contacts. Pin
+      one at upper left in top view.
+    paste_fraction: 0.65
+    paste_columns: 3
+    paste_rows: 3
+    variant: RP2350-QFN80

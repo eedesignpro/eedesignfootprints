@@ -1,0 +1,16 @@
+# Courtyard Generator Configuration 
+# Outset distance in mm: 
+outset_mm: 0.25 
+
+# Layer-role mapping: which KiCad layer each role lives on. 
+# Defaults match Altium's conversion (Assembly -> User.13, Courtyard -> User.15). 
+assembly: User.13 
+courtyard_old: User.15
+
+# When true (default), pre-existing B.Courtyard / B.CrtYd graphics are wiped
+# along with their front-side counterparts before the new courtyard is written.
+# Set false to preserve back-side courtyards in dual-sided footprints.
+wipe_back_courtyard: true
+
+# Footprint filenames to skip entirely 
+blacklist: []

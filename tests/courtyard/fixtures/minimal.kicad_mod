@@ -1,0 +1,6 @@
+(footprint "minimal"
+	(version 20240108)
+	(generator "test")
+	(layer "F.Cu")
+	(at 0 0)
+)

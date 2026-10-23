@@ -1,0 +1,89 @@
+# The parametric fiducial size table.
+#
+# Every mask_diameter_mm follows one formula, confirmed against the official KiCad
+# generator's own data file (kicad-footprint-generator/data/fiducial/fiducial_sizes.yaml,
+# pad_clearance_outset: 0.1):
+#
+#     mask opening = copper_diameter_mm + 2 x mask_margin_mm
+#     pad clearance = mask_margin_mm + 0.1
+#
+# Nine entries reproduce the official KiCad Fiducial.pretty sizes exactly. Two carry no
+# official equivalent: they are the provisional (Altium-converted) sizes already routed on
+# a board, kept at their exact dimension. Operator ruling, 2026-09-10.
+#
+# The official cross-shaped fiducial (Fiducial_Cross_1.5mm_Mask2mm) is deferred. It needs a
+# custom pad shape, not a circle, and is a separate design question from this size table.
+
+Fiducial_0.4mm_Mask0.6mm:
+  copper_diameter_mm: 0.4
+  mask_margin_mm: 0.1
+  official_level: null
+  notes: >
+    Provisional/Altium legacy size. Below the smallest official copper diameter
+    (0.5 mm, Level C). Kept exact because a board already routes to it.
+
+Fiducial_0.5mm_Mask1mm:
+  copper_diameter_mm: 0.5
+  mask_margin_mm: 0.25
+  official_level: C
+  notes: Matches official KiCad Fiducial_0.5mm_Mask1mm, Level C.
+
+Fiducial_0.5mm_Mask1.5mm:
+  copper_diameter_mm: 0.5
+  mask_margin_mm: 0.5
+  official_level: null
+  notes: Matches official KiCad Fiducial_0.5mm_Mask1.5mm.
+
+Fiducial_0.5mm_Mask2mm:
+  copper_diameter_mm: 0.5
+  mask_margin_mm: 0.75
+  official_level: null
+  notes: Matches official KiCad Fiducial_0.5mm_Mask2mm.
+
+Fiducial_0.75mm_Mask1.5mm:
+  copper_diameter_mm: 0.75
+  mask_margin_mm: 0.375
+  official_level: B
+  notes: Matches official KiCad Fiducial_0.75mm_Mask1.5mm, Level B.
+
+Fiducial_0.75mm_Mask2.25mm:
+  copper_diameter_mm: 0.75
+  mask_margin_mm: 0.75
+  official_level: null
+  notes: Matches official KiCad Fiducial_0.75mm_Mask2.25mm.
+
+Fiducial_1mm_Mask2mm:
+  copper_diameter_mm: 1.0
+  mask_margin_mm: 0.5
+  official_level: A
+  notes: >
+    Matches official KiCad Fiducial_1mm_Mask2mm, Level A. Also the one provisional
+    (Altium-converted) size that lands on an official level exactly.
+
+Fiducial_1mm_Mask3mm:
+  copper_diameter_mm: 1.0
+  mask_margin_mm: 1.0
+  official_level: recommended
+  notes: Matches official KiCad Fiducial_1mm_Mask3mm, marked "(recommended)" upstream.
+
+Fiducial_1.5mm_Mask3mm:
+  copper_diameter_mm: 1.5
+  mask_margin_mm: 0.75
+  official_level: null
+  notes: Matches official KiCad Fiducial_1.5mm_Mask3mm.
+
+Fiducial_1.5mm_Mask4.5mm:
+  copper_diameter_mm: 1.5
+  mask_margin_mm: 1.5
+  official_level: null
+  notes: Matches official KiCad Fiducial_1.5mm_Mask4.5mm.
+
+Fiducial_3mm_Mask4.5mm:
+  copper_diameter_mm: 3.0
+  mask_margin_mm: 0.75
+  official_level: null
+  notes: >
+    Provisional/Altium legacy size. No official equivalent at a 4.5 mm mask opening,
+    which official pairs with 1.5 mm copper, not 3.0 mm. Kept exact because a board
+    already routes to it. The provisional source file stored 2.99999 mm, a float
+    artifact; this table states the clean value.

@@ -1,0 +1,5 @@
+outset_mm: 0.5
+assembly: User.13
+courtyard_old: User.15
+blacklist:
+  - skipme.kicad_mod

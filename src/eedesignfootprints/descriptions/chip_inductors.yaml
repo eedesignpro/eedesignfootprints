@@ -1,0 +1,69 @@
+# Generic two-terminal chip inductors. Every dimension is in millimeters.
+# Source: page 1 dimension drawings, verified on 2026-09-21.
+# Models use maximum body dimensions. Auto band uses nominal termination length.
+# These envelopes do not fit every part sold under the same case-size label.
+
+WE_MK_0201:
+  family: inductor_chip
+  ipc_class: chip_smaller_0603
+  densities: [medium, high]
+  code_imperial: '0201'
+  body_length: {nominal: 0.60, tolerance: 0.03}
+  body_width: {nominal: 0.30, tolerance: 0.03}
+  body_height: {nominal: 0.30, tolerance: 0.03}
+  terminal_length: {nominal: 0.15, tolerance: 0.05}
+  terminal_band_mm: auto
+  datasheet: https://www.we-online.com/components/products/datasheet/7447820010.pdf
+  notes: WE-MK 7447820010, revision 002.000, 2021-11-15, page 1. Generic model omits the manufacturer orientation stripe.
+
+WE_MK_0402:
+  family: inductor_chip
+  ipc_class: chip_smaller_0603
+  densities: [medium, high]
+  code_imperial: '0402'
+  body_length: {nominal: 1.0, tolerance: 0.1}
+  body_width: {nominal: 0.5, tolerance: 0.05}
+  body_height: {nominal: 0.5, tolerance: 0.05}
+  terminal_length: {nominal: 0.2, tolerance: 0.1}
+  terminal_band_mm: auto
+  datasheet: https://www.we-online.com/components/products/datasheet/7447840018.pdf
+  notes: WE-MK 7447840018, revision 002.000, 2021-11-15, page 1. Generic model omits the manufacturer orientation stripe.
+
+WE_MI_0603:
+  family: inductor_chip
+  ipc_class: chip_0603_and_larger
+  densities: [medium, high]
+  code_imperial: '0603'
+  body_length: {nominal: 1.6, tolerance: 0.2}
+  body_width: {nominal: 0.8, tolerance: 0.2}
+  body_height: {nominal: 0.8, tolerance: 0.2}
+  terminal_length: {nominal: 0.3, tolerance: 0.2}
+  terminal_band_mm: auto
+  datasheet: https://www.we-online.com/components/products/datasheet/74479614.pdf
+  notes: WE-MI 74479614, revision 008.001, 2020-02-19, page 1.
+
+WE_MI_0805:
+  family: inductor_chip
+  ipc_class: chip_0603_and_larger
+  densities: [medium, high]
+  code_imperial: '0805'
+  body_length: {nominal: 2.0, tolerance: 0.2}
+  body_width: {nominal: 1.25, tolerance: 0.2}
+  body_height: {nominal: 0.9, tolerance: 0.2}
+  terminal_length: {nominal: 0.5, tolerance: 0.3}
+  terminal_band_mm: auto
+  datasheet: https://www.we-online.com/components/products/datasheet/74479014.pdf
+  notes: WE-MI 74479014, revision 007.001, 2020-02-19, page 1.
+
+WE_MI_1206:
+  family: inductor_chip
+  ipc_class: chip_0603_and_larger
+  densities: [medium, high]
+  code_imperial: '1206'
+  body_length: {nominal: 3.2, tolerance: 0.2}
+  body_width: {nominal: 1.6, tolerance: 0.2}
+  body_height: {nominal: 1.1, tolerance: 0.2}
+  terminal_length: {nominal: 0.5, tolerance: 0.3}
+  terminal_band_mm: auto
+  datasheet: https://www.we-online.com/components/products/datasheet/74479153.pdf
+  notes: WE-MI 74479153, revision 008.001, 2020-02-19, page 1.

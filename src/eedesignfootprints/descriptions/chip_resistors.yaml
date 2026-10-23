@@ -1,0 +1,313 @@
+# Chip resistor package descriptions.
+#
+# Every dimension is measured from a source and stated with its tolerance. The IPC land
+# pattern consumes a minimum and a maximum, so a single number is refused by the loader.
+#
+# `body_length` is the lead-outside span L, because a chip's terminations wrap the body
+# ends. `body_width` serves as the lead width W and as the body extent.
+#
+# THE TERMINATION, AND WHY IT IS STATED AS A LENGTH
+#
+# IPC consumes S, the gap between the inner edges of the two terminations. Almost no chip
+# resistor datasheet prints S. Every one prints the termination length T, so T is what a
+# description states and the loader derives S:
+#
+#   Smin = Lmin - 2*Tmax
+#   Smax = Lmax - 2*Tmin
+#   Stol(RMS) = sqrt(Ltol^2 + 2*Ttol^2)
+#
+# Three dimensions contribute and they vary independently, so IPC narrows the S range about
+# its midpoint to the root-sum-square width before using it. `eedesignfootprints.ipc.pads` does
+# that. `terminal_gap` is still accepted for a datasheet that prints S directly, and exactly
+# one of the two is required, so a description can never hold two values that disagree.
+#
+# THIS FILE WAS CORRECTED ON 2026-08-31, AND THE CORRECTION IS THE REASON TO TRUST IT
+#
+# The first version stored a pre-derived `terminal_gap` whose maximum was computed as
+# `Smin + Stol(RMS)`. That anchors the narrowed range at its minimum instead of centring it,
+# and it is the stale comment carried in the community generator's source rather than what
+# its code does. Every gap came out too small and every pad too large: the 0402 gap was
+# 0.38 mm where the standard gives 0.48 mm.
+#
+# With the derivation fixed and the dimensions below, **all seven sizes** reproduce
+# KiCad's own shipped `Resistor_SMD.pretty` copper land pattern exactly at IPC nominal, on
+# all three of Z, G and X. `tests/ipc/test_against_kicad_library.py` pins that.
+#
+# The 0201 briefly looked like an exception and was not. A first reading took the first pad
+# in `R_0201_0603Metric`, which is an `F.Paste` aperture that KiCad deliberately shrinks on
+# a part that size. The copper pad sits two entries further down and matches exactly.
+#
+# `terminal_band_mm` is how far one end cap reaches along the body. It feeds the 3D model
+# only. The land pattern uses T above.
+#
+# `densities` names every level to generate for this entry. One entry produces one footprint
+# per level, and each carries its own IPC name.
+#
+# The shipped set generates medium and high board density.
+#
+# TWO VOCABULARIES NAME THE SAME THREE LEVELS, AND THEY RUN OPPOSITE. IPC names the land
+# protrusion: most, nominal, least. A reader thinks in board density: low, medium, high.
+# Least protrusion gives the smallest pads and the highest density, so `least` and `high`
+# are one level. Either spelling is accepted, and so is the IPC letter A, B or C.
+#
+# `high` is IPC Level C, the densest the standard defines.
+#
+# A denser custom family is a later need, and the path is already open. `ipc_class` names
+# a class by string, and `load_table(path)` accepts an override file, so a house class
+# lands in its own YAML beside `ipc7351b.yaml` and a description selects it by name. What
+# is undecided is the clearances and the name letter.
+#
+# SOURCES, AND WHAT WAS CHECKED
+#
+# 0201 comes from the Vishay CRCW0201 datasheet, read from the PDF on 2026-08-31. Its
+# mechanical table gives L 0.6 +/-0.03, W 0.3 +/-0.03, H 0.23 +/-0.03, T1 0.15 +/-0.05.
+# **The community generator states +/-0.05 on L and W for this part while citing the same
+# datasheet.** The datasheet says +/-0.03. This file follows the datasheet.
+#
+# 0402 and larger come from IPC-SM-782 Section 8.1, Figure 2, Revision A, 5/96, titled
+# "Chip resistor component dimensions". The operator supplied that page on 2026-08-31 and
+# **every L, W and T value below was checked against it directly**. They had reached this
+# file by way of the community generator, and the transcription is faithful at every size.
+# Those are also the dimensions KiCad's own library is built from, which is why the
+# generated output can be checked against it.
+#
+# THE STANDARD ALSO PUBLISHES S, AND THIS FILE DELIBERATELY DOES NOT USE IT
+#
+# Figure 2 carries an S column. Every one of its seven values equals `Smin + Stol(RMS)`
+# exactly, which is the **anchored** narrowing: the root-sum-square range pinned to the
+# minimum rather than centred on the midpoint. IPC-7351B centres it. Feeding the published
+# S in as though it were a measured dimension therefore under-states Smax by half the
+# difference, and shrinks every gap.
+#
+# So this file states L and T, and `eedesignfootprints.ipc.pads` derives S the IPC-7351B way. The
+# published S column is used as a check instead: it confirms that
+# `Stol(RMS) = sqrt(Ltol^2 + 2*Ttol^2)` is exactly right, on all seven sizes.
+# `tests/ipc/test_against_ipc_sm_782.py` pins that.
+#
+# 0201 is absent from Figure 2, because IPC-SM-782 predates the size. It comes from Vishay.
+#
+# Height and terminal band come from the community generator's
+# `data/resistor/SMD/cq_parameters.yaml`, except 0201 which is the Vishay datasheet.
+# Neither affects the land pattern.
+#
+# Re-check any size that matters against the datasheet of the part you actually buy.
+
+SMD_0201:
+  family: resistor_chip
+  ipc_class: chip_smaller_0603
+  densities: [medium, high]
+  code_imperial: "0201"
+  code_metric: "0603"
+  body_length:
+    nominal: 0.6
+    tolerance: 0.03
+  body_width:
+    nominal: 0.3
+    tolerance: 0.03
+  body_height:
+    nominal: 0.23
+    tolerance: 0.03
+  terminal_length:
+    nominal: 0.15
+    tolerance: 0.05
+  terminal_band_mm: 0.15
+  datasheet: https://www.vishay.com/docs/20052/crcw0201e3.pdf
+  notes: >-
+    Vishay CRCW0201 e3, mechanical table read from the PDF 2026-08-31. L and W carry
+    plus or minus 0.03, not the plus or minus 0.05 the community generator states while
+    citing this same datasheet. T is the T1 termination band. Both tolerances round to the
+    same land pattern on the 0.02 mm grid, so this correction changes no output today. It
+    is made because the number should be right before something depends on it.
+
+SMD_0402:
+  family: resistor_chip
+  ipc_class: chip_smaller_0603
+  densities: [medium, high]
+  code_imperial: "0402"
+  code_metric: "1005"
+  body_length:
+    minimum: 1.0
+    maximum: 1.1
+  body_width:
+    minimum: 0.48
+    maximum: 0.6
+  body_height:
+    nominal: 0.35
+    minimum: 0.30
+    maximum: 0.40
+  terminal_length:
+    minimum: 0.1
+    maximum: 0.3
+  terminal_band_mm: 0.2
+  datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf
+  notes: IPC-SM-782 page 72. Reproduces KiCad R_0402_1005Metric exactly at IPC nominal.
+
+SMD_0603:
+  family: resistor_chip
+  ipc_class: chip_0603_and_larger
+  densities: [medium, high]
+  code_imperial: "0603"
+  code_metric: "1608"
+  body_length:
+    minimum: 1.5
+    maximum: 1.7
+  body_width:
+    minimum: 0.7
+    maximum: 0.95
+  body_height:
+    nominal: 0.45
+    minimum: 0.40
+    maximum: 0.50
+  terminal_length:
+    minimum: 0.15
+    maximum: 0.4
+  terminal_band_mm: 0.3
+  datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf
+  notes: IPC-SM-782 page 72. Reproduces KiCad R_0603_1608Metric exactly at IPC nominal.
+
+SMD_0805:
+  family: resistor_chip
+  ipc_class: chip_0603_and_larger
+  densities: [medium, high]
+  code_imperial: "0805"
+  code_metric: "2012"
+  body_length:
+    minimum: 1.85
+    maximum: 2.15
+  body_width:
+    minimum: 1.1
+    maximum: 1.4
+  body_height:
+    nominal: 0.45
+    minimum: 0.40
+    maximum: 0.50
+  terminal_length:
+    minimum: 0.15
+    maximum: 0.65
+  terminal_band_mm: 0.3
+  datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf
+  notes: >-
+    IPC-SM-782 page 72. Reproduces KiCad R_0805_2012Metric exactly at IPC nominal. An
+    earlier version of this file carried 1.86 to 2.15 and 1.12 to 1.38 from an unrecorded
+    source, which is why the source is now named per entry.
+
+SMD_1206:
+  family: resistor_chip
+  ipc_class: chip_0603_and_larger
+  densities: [medium, high]
+  code_imperial: "1206"
+  code_metric: "3216"
+  body_length:
+    minimum: 3.05
+    maximum: 3.35
+  body_width:
+    minimum: 1.45
+    maximum: 1.75
+  body_height:
+    nominal: 0.55
+    minimum: 0.50
+    maximum: 0.60
+  terminal_length:
+    minimum: 0.25
+    maximum: 0.75
+  terminal_band_mm: 0.4
+  datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf
+  notes: IPC-SM-782 page 72. Reproduces KiCad R_1206_3216Metric exactly at IPC nominal.
+
+SMD_1210:
+  family: resistor_chip
+  ipc_class: chip_0603_and_larger
+  densities: [medium, high]
+  code_imperial: "1210"
+  code_metric: "3225"
+  body_length:
+    minimum: 3.05
+    maximum: 3.35
+  body_width:
+    minimum: 2.34
+    maximum: 2.64
+  body_height:
+    nominal: 0.55
+    minimum: 0.50
+    maximum: 0.60
+  terminal_length:
+    minimum: 0.25
+    maximum: 0.75
+  terminal_band_mm: 0.4
+  datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf
+  notes: >-
+    IPC-SM-782 page 72. Same length as 1206, wider body. Reproduces KiCad
+    R_1210_3225Metric exactly at IPC nominal.
+
+SMD_2010:
+  family: resistor_chip
+  ipc_class: chip_0603_and_larger
+  densities: [medium, high]
+  code_imperial: "2010"
+  code_metric: "5025"
+  body_length:
+    minimum: 4.85
+    maximum: 5.15
+  body_width:
+    minimum: 2.35
+    maximum: 2.65
+  body_height:
+    nominal: 0.55
+    minimum: 0.45
+    maximum: 0.65
+  terminal_length:
+    minimum: 0.35
+    maximum: 0.85
+  terminal_band_mm: 0.55
+  datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf
+  notes: >-
+    IPC-SM-782 Figure 2. L, W and T are the standard's. The height is Yageo RC2010, 0.55
+    plus or minus 0.10, because Figure 2 publishes a maximum height only and the 3D model
+    needs a nominal. Added 2026-08-31: the legacy library holds RESC5025N with no
+    generated counterpart.
+
+SMD_2512:
+  family: resistor_chip
+  ipc_class: chip_0603_and_larger
+  densities: [medium, high]
+  code_imperial: "2512"
+  code_metric: "6332"
+  body_length:
+    minimum: 6.15
+    maximum: 6.45
+  body_width:
+    minimum: 3.05
+    maximum: 3.35
+  body_height:
+    nominal: 0.60
+    minimum: 0.55
+    maximum: 0.65
+  terminal_length:
+    minimum: 0.35
+    maximum: 0.85
+  terminal_band_mm: 0.6
+  datasheet: https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf
+  notes: IPC-SM-782 page 72. Reproduces KiCad R_2512_6332Metric exactly at IPC nominal.
+
+SMD_01005:
+  family: resistor_chip
+  ipc_class: chip_smaller_0603
+  densities: [medium, high]
+  code_imperial: "01005"
+  code_metric: "0402"
+  body_length:
+    minimum: 0.38
+    maximum: 0.42
+  body_width:
+    minimum: 0.18
+    maximum: 0.22
+  body_height:
+    nominal: 0.13
+    minimum: 0.11
+    maximum: 0.15
+  terminal_length:
+    minimum: 0.07
+    maximum: 0.13
+  terminal_band_mm: 0.1
+  notes: Three operator-supplied 01005 data sheets give one envelope, including Panasonic ERJXG and an
+    RR0402M table. L 0.4 +/- 0.02, W 0.2 +/- 0.02, T 0.13 +/- 0.02, terminal 0.10 +/- 0.03 mm.

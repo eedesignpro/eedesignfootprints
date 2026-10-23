@@ -1,0 +1,444 @@
+# Ceramic chip capacitor descriptions. Dimensions are in millimeters.
+# IPC-SM-782A supplies component envelopes. IPC-7351B supplies the existing
+# land derivation and fillet goals. These are different standards and roles.
+# Maximum-only height defines a fixed clearance envelope, not an invented
+# minimum or nominal part height. The CAPC height code states that maximum.
+# Terminal bands in the model use the midpoint of the published band range.
+# Medium and high board density match the resistor generator defaults.
+# Every footprint fits only the stated dimension envelope, not every part
+# sold under its EIA case-size label. See docs/ceramic-chip-capacitors.md.
+
+IPC_0402:
+  family: capacitor_chip
+  ipc_class: chip_smaller_0603
+  densities:
+  - medium
+  - high
+  code_imperial: '0402'
+  body_length:
+    minimum: 0.9
+    maximum: 1.1
+  body_width:
+    minimum: 0.4
+    maximum: 0.6
+  body_height:
+    maximum: 0.6
+  terminal_length:
+    minimum: 0.1
+    maximum: 0.3
+  terminal_band_mm: 0.2
+  datasheet: https://else.fcim.utm.md/pluginfile.php/151223/mod_resource/content/1/ipc-sm-782a_amendment_1_and_2.pdf
+  notes: IPC-SM-782A section 8.2 Figure 2, PDF page 76.
+SAMSUNG_CL05A106MP8NUB8:
+  family: capacitor_chip
+  ipc_class: chip_smaller_0603
+  densities:
+  - medium
+  - high
+  code_imperial: '0402'
+  body_length:
+    minimum: 0.8
+    maximum: 1.2
+  body_width:
+    minimum: 0.3
+    maximum: 0.7
+  body_height:
+    minimum: 0.7
+    maximum: 0.9
+  terminal_length:
+    minimum: 0.15
+    maximum: 0.35
+  terminal_band_mm: 0.25
+  datasheet: https://product.samsungsem.com/mlcc/CL05A106MP8NUB8.do
+  notes: Samsung Electro-Mechanics reference sheet, section B. L 1.00 +/- 0.20, W 0.50 +/- 0.20,
+    T 0.80 +/- 0.10, BW 0.25 +/- 0.10 mm. The 0.90 mm maximum height exceeds IPC_0402.
+MURATA_GRM21BR61A476ME15:
+  family: capacitor_chip
+  ipc_class: chip_0603_and_larger
+  densities:
+  - medium
+  - high
+  code_imperial: 0805
+  body_length:
+    minimum: 1.8
+    maximum: 2.2
+  body_width:
+    minimum: 1.05
+    maximum: 1.45
+  body_height:
+    minimum: 1.05
+    maximum: 1.45
+  terminal_gap:
+    minimum: 0.7
+    maximum: 1.8
+  terminal_band_mm: 0.45
+  datasheet: https://www.murata.com/en-us/products/productdetail?partno=GRM21BR61A476ME15%23
+  notes: Murata product search data sheet. L 2.0 +/- 0.2, W 1.25 +/- 0.2, T 1.25 +/- 0.2, e 0.2 to
+    0.7, g 0.7 minimum mm. Gap maximum is 2.2 - 2 x 0.2. The 1.45 mm maximum height exceeds IPC_0805.
+GENERIC_0201_T050:
+  family: capacitor_chip
+  ipc_class: chip_smaller_0603
+  densities:
+  - medium
+  - high
+  code_imperial: '0201'
+  body_length:
+    minimum: 0.51
+    maximum: 0.69
+  body_width:
+    minimum: 0.21
+    maximum: 0.39
+  body_height:
+    minimum: 0.45
+    maximum: 0.55
+  terminal_length:
+    minimum: 0.1
+    maximum: 0.25
+  terminal_band_mm: 0.175
+  notes: Operator-supplied 0603M/0201 data sheet. L 0.6 +/- 0.09, W 0.3 +/- 0.09, T 0.5 +/- 0.05,
+    e 0.1 to 0.25 mm.
+VENKEL_0805_T125:
+  family: capacitor_chip
+  ipc_class: chip_0603_and_larger
+  densities:
+  - medium
+  - high
+  code_imperial: 0805
+  body_length:
+    minimum: 1.8
+    maximum: 2.2
+  body_width:
+    minimum: 1.05
+    maximum: 1.45
+  body_height:
+    minimum: 1.0
+    maximum: 1.5
+  terminal_length:
+    minimum: 0.25
+    maximum: 0.75
+  terminal_band_mm: 0.5
+  notes: Venkel dimension table, 0805. L 2.0 +/- 0.20, W 1.25 +/- 0.20, minimum E/B 0.25 mm.
+    T 1.25 +/- 0.25 mm from the operator. Venkel gives no maximum E/B, so the 0.75 mm maximum
+    comes from IPC_0805.
+IPC_0504:
+  family: capacitor_chip
+  ipc_class: chip_smaller_0603
+  densities:
+  - medium
+  - high
+  code_imperial: '0504'
+  body_length:
+    minimum: 1.02
+    maximum: 1.32
+  body_width:
+    minimum: 0.77
+    maximum: 1.27
+  body_height:
+    maximum: 1.02
+  terminal_length:
+    minimum: 0.13
+    maximum: 0.38
+  terminal_band_mm: 0.255
+  datasheet: https://else.fcim.utm.md/pluginfile.php/151223/mod_resource/content/1/ipc-sm-782a_amendment_1_and_2.pdf
+  notes: IPC-SM-782A section 8.2 Figure 2. The table label 1310 differs from its midpoint dimensions.
+IPC_0603:
+  family: capacitor_chip
+  ipc_class: chip_0603_and_larger
+  densities:
+  - medium
+  - high
+  code_imperial: '0603'
+  body_length:
+    minimum: 1.45
+    maximum: 1.75
+  body_width:
+    minimum: 0.65
+    maximum: 0.95
+  body_height:
+    maximum: 0.85
+  terminal_length:
+    minimum: 0.2
+    maximum: 0.5
+  terminal_band_mm: 0.35
+  datasheet: https://else.fcim.utm.md/pluginfile.php/151223/mod_resource/content/1/ipc-sm-782a_amendment_1_and_2.pdf
+  notes: IPC-SM-782A section 8.2 Figure 2, PDF page 76.
+IPC_0805:
+  family: capacitor_chip
+  ipc_class: chip_0603_and_larger
+  densities:
+  - medium
+  - high
+  code_imperial: 0805
+  body_length:
+    minimum: 1.8
+    maximum: 2.2
+  body_width:
+    minimum: 1.05
+    maximum: 1.45
+  body_height:
+    maximum: 1.1
+  terminal_length:
+    minimum: 0.25
+    maximum: 0.75
+  terminal_band_mm: 0.5
+  datasheet: https://else.fcim.utm.md/pluginfile.php/151223/mod_resource/content/1/ipc-sm-782a_amendment_1_and_2.pdf
+  notes: IPC-SM-782A section 8.2 Figure 2, PDF page 76.
+IPC_1206:
+  family: capacitor_chip
+  ipc_class: chip_0603_and_larger
+  densities:
+  - medium
+  - high
+  code_imperial: '1206'
+  body_length:
+    minimum: 3.0
+    maximum: 3.4
+  body_width:
+    minimum: 1.4
+    maximum: 1.8
+  body_height:
+    maximum: 1.35
+  terminal_length:
+    minimum: 0.25
+    maximum: 0.75
+  terminal_band_mm: 0.5
+  datasheet: https://else.fcim.utm.md/pluginfile.php/151223/mod_resource/content/1/ipc-sm-782a_amendment_1_and_2.pdf
+  notes: IPC-SM-782A section 8.2 Figure 2, PDF page 76.
+IPC_1210:
+  family: capacitor_chip
+  ipc_class: chip_0603_and_larger
+  densities:
+  - medium
+  - high
+  code_imperial: '1210'
+  body_length:
+    minimum: 3.0
+    maximum: 3.4
+  body_width:
+    minimum: 2.3
+    maximum: 2.7
+  body_height:
+    maximum: 1.35
+  terminal_length:
+    minimum: 0.25
+    maximum: 0.75
+  terminal_band_mm: 0.5
+  datasheet: https://else.fcim.utm.md/pluginfile.php/151223/mod_resource/content/1/ipc-sm-782a_amendment_1_and_2.pdf
+  notes: IPC-SM-782A section 8.2 Figure 2, PDF page 76.
+IPC_1812:
+  family: capacitor_chip
+  ipc_class: chip_0603_and_larger
+  densities:
+  - medium
+  - high
+  code_imperial: '1812'
+  body_length:
+    minimum: 4.2
+    maximum: 4.8
+  body_width:
+    minimum: 3.0
+    maximum: 3.4
+  body_height:
+    maximum: 1.35
+  terminal_length:
+    minimum: 0.25
+    maximum: 0.95
+  terminal_band_mm: 0.6
+  datasheet: https://else.fcim.utm.md/pluginfile.php/151223/mod_resource/content/1/ipc-sm-782a_amendment_1_and_2.pdf
+  notes: IPC-SM-782A section 8.2 Figure 2, PDF page 76. Taller modern parts need a separate description.
+IPC_1825:
+  family: capacitor_chip
+  ipc_class: chip_0603_and_larger
+  densities:
+  - medium
+  - high
+  code_imperial: '1825'
+  body_length:
+    minimum: 4.2
+    maximum: 4.8
+  body_width:
+    minimum: 6.0
+    maximum: 6.8
+  body_height:
+    maximum: 1.1
+  terminal_length:
+    minimum: 0.25
+    maximum: 0.95
+  terminal_band_mm: 0.6
+  datasheet: https://else.fcim.utm.md/pluginfile.php/151223/mod_resource/content/1/ipc-sm-782a_amendment_1_and_2.pdf
+  notes: IPC-SM-782A section 8.2 Figure 2, PDF page 76.
+AVX_01005:
+  family: capacitor_chip
+  ipc_class: chip_smaller_0603
+  densities:
+  - medium
+  - high
+  code_imperial: '01005'
+  body_length:
+    minimum: 0.38
+    maximum: 0.42
+  body_width:
+    minimum: 0.18
+    maximum: 0.22
+  body_height:
+    maximum: 0.22
+  terminal_length:
+    minimum: 0.06
+    maximum: 0.14
+  terminal_band_mm: 0.1
+  datasheet: https://catalogs.kyocera-avx.com/SurfaceMount.pdf
+  notes: C0G catalog printed page 5, PDF page 8. Catalog calls 01005 size 0101. Height code B.
+AVX_0201:
+  family: capacitor_chip
+  ipc_class: chip_smaller_0603
+  densities:
+  - medium
+  - high
+  code_imperial: '0201'
+  body_length:
+    minimum: 0.57
+    maximum: 0.63
+  body_width:
+    minimum: 0.27
+    maximum: 0.33
+  body_height:
+    maximum: 0.33
+  terminal_length:
+    minimum: 0.1
+    maximum: 0.2
+  terminal_band_mm: 0.15
+  datasheet: https://catalogs.kyocera-avx.com/SurfaceMount.pdf
+  notes: C0G catalog printed page 5, PDF page 8. Height code A.
+AVX_1808:
+  family: capacitor_chip
+  ipc_class: chip_0603_and_larger
+  densities:
+  - medium
+  - high
+  code_imperial: '1808'
+  body_length:
+    minimum: 4.1
+    maximum: 5.1
+  body_width:
+    minimum: 1.8
+    maximum: 2.2
+  body_height:
+    maximum: 2.2
+  terminal_length:
+    minimum: 0.4
+    maximum: 1.1
+  terminal_band_mm: 0.75
+  datasheet: https://catalogs.kyocera-avx.com/SurfaceMount.pdf
+  notes: High-voltage catalog printed pages 94-95, PDF pages 97-98. Height code F. Body length is 4.60
+    mm, not the legacy 4.50 mm label.
+AVX_2220:
+  family: capacitor_chip
+  ipc_class: chip_0603_and_larger
+  densities:
+  - medium
+  - high
+  code_imperial: '2220'
+  body_length:
+    minimum: 5.3
+    maximum: 6.1
+  body_width:
+    minimum: 4.6
+    maximum: 5.4
+  body_height:
+    maximum: 2.79
+  terminal_length:
+    minimum: 0.25
+    maximum: 1.03
+  terminal_band_mm: 0.64
+  datasheet: https://catalogs.kyocera-avx.com/SurfaceMount.pdf
+  notes: C0G catalog printed page 6, PDF page 9. Height code Z.
+AVX_2225:
+  family: capacitor_chip
+  ipc_class: chip_0603_and_larger
+  densities:
+  - medium
+  - high
+  code_imperial: '2225'
+  body_length:
+    minimum: 5.47
+    maximum: 5.97
+  body_width:
+    minimum: 6.1
+    maximum: 6.6
+  body_height:
+    maximum: 2.79
+  terminal_length:
+    minimum: 0.25
+    maximum: 1.03
+  terminal_band_mm: 0.64
+  datasheet: https://catalogs.kyocera-avx.com/SurfaceMount.pdf
+  notes: C0G catalog printed page 6, PDF page 9. Height code Z.
+AVX_100A:
+  family: capacitor_chip
+  ipc_class: chip_smaller_0603
+  densities:
+  - medium
+  - high
+  code_imperial: '0505'
+  body_length:
+    minimum: 1.15
+    maximum: 1.78
+    nominal: 1.4
+  body_width:
+    minimum: 1.02
+    maximum: 1.78
+    nominal: 1.4
+  body_height:
+    maximum: 1.45
+  terminal_length:
+    minimum: 0.12
+    maximum: 0.5
+  terminal_band_mm: 0.31
+  datasheet: https://datasheets.kyocera-avx.com/100A.pdf
+  notes: Mechanical configuration, PDF page 3, T termination. Nominal L and W are 1.40 mm. Legacy CAPC1313
+    is not the dimensional authority.
+AVX_100B:
+  family: capacitor_chip
+  ipc_class: chip_0603_and_larger
+  densities:
+  - medium
+  - high
+  code_imperial: '1111'
+  body_length:
+    minimum: 2.54
+    maximum: 3.3
+    nominal: 2.79
+  body_width:
+    minimum: 2.41
+    maximum: 3.17
+    nominal: 2.79
+  body_height:
+    maximum: 2.59
+  terminal_length:
+    minimum: 0.13
+    maximum: 0.63
+  terminal_band_mm: 0.38
+  datasheet: https://datasheets.kyocera-avx.com/100B.pdf
+  notes: Mechanical configuration, PDF page 3, T termination. Nominal L and W are 2.79 mm.
+AVX_800R:
+  family: capacitor_chip
+  ipc_class: chip_0603_and_larger
+  densities:
+  - medium
+  - high
+  code_imperial: 0709
+  body_length:
+    minimum: 1.4
+    maximum: 2.16
+  body_width:
+    minimum: 2.04
+    maximum: 2.54
+  body_height:
+    maximum: 2.92
+  terminal_length:
+    minimum: 0.12
+    maximum: 0.5
+  terminal_band_mm: 0.31
+  datasheet: https://datasheets.kyocera-avx.com/800R.pdf
+  notes: Mechanical configuration, PDF page 3, T termination. Length is the distance between terminated
+    ends.

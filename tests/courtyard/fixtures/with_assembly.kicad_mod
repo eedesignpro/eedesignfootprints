@@ -1,0 +1,20 @@
+(footprint "with_assembly"
+	(version 20240108)
+	(generator "test")
+	(layer "F.Cu")
+	(at 0 0)
+	(pad "1" smd rect
+		(at -2 0)
+		(size 1.6 0.8)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(pad "2" smd rect
+		(at 2 0)
+		(size 1.6 0.8)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+	)
+	(fp_line (start -3.5 -1.5) (end 3.5 -1.5) (stroke (width 0.05) (type default)) (layer "User.13"))
+	(fp_line (start 3.5 -1.5) (end 3.5 1.5) (stroke (width 0.05) (type default)) (layer "User.13"))
+	(fp_line (start 3.5 1.5) (end -3.5 1.5) (stroke (width 0.05) (type default)) (layer "User.13"))
+	(fp_line (start -3.5 1.5) (end -3.5 -1.5) (stroke (width 0.05) (type default)) (layer "User.13"))
+)
