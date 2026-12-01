@@ -155,11 +155,14 @@ item is absent.
 against `licenses/dependencies.toml`. It fails on a dependency that is not in that list, on
 a changed declared license, and on a license that limits use.
 
-`eedesigncore_usage/` holds, for each generator and for the test suite, the eedesigncore
-code that it runs at the pinned version. eedesigncore's `scripts/consumer_impact.py`
-compares those records with a new eedesigncore release, and names the generators whose
-output must be rebuilt and compared before the pin moves. Record them again after each pin
-move. See `docs/consumer-pin-moves.md` in eedesigncore.
+`scripts/check_output.py` builds the whole library and compares every file with
+`tests/expected_output.sha256`. It takes a few minutes on a multi-core machine. Run it before
+a release and after a move of the `eedesigncore` pin:
+
+1. Change the pin in `pyproject.toml` and install.
+2. Run `python scripts/check_output.py` and the tests.
+3. All files identical: release. A file changed: find out why. If the change is intended,
+   run `python scripts/check_output.py --update` and state the change in `CHANGELOG.md`.
 
 ## Upgrading
 
