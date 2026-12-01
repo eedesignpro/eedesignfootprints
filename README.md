@@ -155,6 +155,12 @@ item is absent.
 against `licenses/dependencies.toml`. It fails on a dependency that is not in that list, on
 a changed declared license, and on a license that limits use.
 
+`eedesigncore_usage/` holds, for each generator and for the test suite, the eedesigncore
+code that it runs at the pinned version. eedesigncore's `scripts/consumer_impact.py`
+compares those records with a new eedesigncore release, and names the generators whose
+output must be rebuilt and compared before the pin moves. Record them again after each pin
+move. See `docs/consumer-pin-moves.md` in eedesigncore.
+
 ## Upgrading
 
 `CHANGELOG.md` records every change. Read it before you move to a newer version. A change

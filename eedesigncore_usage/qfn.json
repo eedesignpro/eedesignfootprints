@@ -1,0 +1,1191 @@
+{
+ "target": "qfn",
+ "eedesigncore_version": "0.46.3",
+ "command": [
+  [
+   "-m",
+   "eedesignfootprints.generators.qfn",
+   "--config",
+   "chunk_0.yaml",
+   "--output-dir",
+   "out031",
+   "--no-preview"
+  ],
+  [
+   "-m",
+   "eedesignfootprints.generators.qfn",
+   "--config",
+   "chunk_1.yaml",
+   "--output-dir",
+   "out031",
+   "--no-preview"
+  ],
+  [
+   "-m",
+   "eedesignfootprints.generators.qfn",
+   "--config",
+   "chunk_2.yaml",
+   "--output-dir",
+   "out031",
+   "--no-preview"
+  ],
+  [
+   "-m",
+   "eedesignfootprints.generators.qfn",
+   "--config",
+   "chunk_3.yaml",
+   "--output-dir",
+   "out031",
+   "--no-preview"
+  ],
+  [
+   "-m",
+   "eedesignfootprints.generators.qfn",
+   "--config",
+   "chunk_4.yaml",
+   "--output-dir",
+   "out031",
+   "--no-preview"
+  ],
+  [
+   "-m",
+   "eedesignfootprints.generators.qfn",
+   "--config",
+   "chunk_5.yaml",
+   "--output-dir",
+   "out031",
+   "--no-preview"
+  ],
+  [
+   "-m",
+   "eedesignfootprints.generators.qfn",
+   "--config",
+   "chunk_6.yaml",
+   "--output-dir",
+   "out031",
+   "--no-preview"
+  ],
+  [
+   "-m",
+   "eedesignfootprints.generators.qfn",
+   "--config",
+   "chunk_7.yaml",
+   "--output-dir",
+   "out031",
+   "--no-preview"
+  ]
+ ],
+ "exit_status": 0,
+ "scopes": {
+  "eedesigncore/__init__.py": [
+   "<module>"
+  ],
+  "eedesigncore/_version.py": [
+   "<module>"
+  ],
+  "eedesigncore/assembly/__init__.py": [
+   "<module>"
+  ],
+  "eedesigncore/assembly/models.py": [
+   "<module>",
+   "AssemblyEvidence",
+   "ConnectorEndpoint",
+   "ConnectorMate",
+   "ConnectorMateDefinition",
+   "ConnectorPinPair",
+   "NetbomAssembly"
+  ],
+  "eedesigncore/common/__init__.py": [
+   "<module>"
+  ],
+  "eedesigncore/common/_zstd.py": [
+   "<module>",
+   "PackageBackend",
+   "StdlibBackend",
+   "ZstdBackend"
+  ],
+  "eedesigncore/common/arcs.py": [
+   "<module>"
+  ],
+  "eedesigncore/common/base.py": [
+   "<module>",
+   "KicadModel"
+  ],
+  "eedesigncore/common/bbox.py": [
+   "<module>",
+   "BoundingBox",
+   "Extent"
+  ],
+  "eedesigncore/common/context.py": [
+   "<module>",
+   "SaveContext"
+  ],
+  "eedesigncore/common/escape.py": [
+   "<module>"
+  ],
+  "eedesigncore/common/font/__init__.py": [
+   "<module>"
+  ],
+  "eedesigncore/common/font/markup.py": [
+   "<module>",
+   "Node"
+  ],
+  "eedesigncore/common/font/stroke.py": [
+   "<module>",
+   "Glyph",
+   "StrokeFont",
+   "TextBox",
+   "TextMetrics"
+  ],
+  "eedesigncore/common/font/stroke_data.py": [
+   "<module>"
+  ],
+  "eedesigncore/common/io_mixin.py": [
+   "<module>",
+   "KicadFileMixin",
+   "KicadFileMixin.to_file",
+   "KicadFileMixin.to_string",
+   "_resolve_line_ending"
+  ],
+  "eedesigncore/common/kimath.py": [
+   "<module>",
+   "int32",
+   "kiround"
+  ],
+  "eedesigncore/common/layers.py": [
+   "<module>",
+   "_build_canonical_names"
+  ],
+  "eedesigncore/common/loaders.py": [
+   "<module>"
+  ],
+  "eedesigncore/common/models.py": [
+   "<module>",
+   "Color",
+   "Color.validate_alpha",
+   "Color.validate_rgb",
+   "EmbeddedFile",
+   "Fill",
+   "FillType",
+   "JustifyH",
+   "JustifyV",
+   "Property",
+   "PtsArc",
+   "RenderCache",
+   "RenderCachePolygon",
+   "Stroke",
+   "StrokeType",
+   "TextAttributes"
+  ],
+  "eedesigncore/common/ordering.py": [
+   "<module>",
+   "_digit_run",
+   "_is_digit",
+   "str_num_cmp"
+  ],
+  "eedesigncore/common/page.py": [
+   "<module>",
+   "Paper",
+   "TitleBlock"
+  ],
+  "eedesigncore/common/paths.py": [
+   "<module>"
+  ],
+  "eedesigncore/common/pcb_family/__init__.py": [
+   "<module>"
+  ],
+  "eedesigncore/common/pcb_family/bbox.py": [
+   "<module>"
+  ],
+  "eedesigncore/common/pcb_family/board_items.py": [
+   "<module>",
+   "ArrowDirection",
+   "Barcode",
+   "BarcodeEcc",
+   "BarcodeKind",
+   "Dimension",
+   "DimensionFormat",
+   "DimensionStyle",
+   "DimensionText",
+   "DimensionType",
+   "ReferenceImage",
+   "Table",
+   "TableBorder",
+   "TableCell",
+   "TableSeparators",
+   "Zone",
+   "ZoneFill",
+   "ZoneFilledPolygon",
+   "ZoneKeepout",
+   "ZoneLayerProperty",
+   "ZoneOutlinePolygon",
+   "ZonePlacement"
+  ],
+  "eedesigncore/common/pcb_family/enums.py": [
+   "<module>",
+   "ChamferPosition",
+   "CustomAnchor",
+   "CustomShapeClearance",
+   "PadProperty",
+   "PadShape",
+   "PadType"
+  ],
+  "eedesigncore/common/pcb_family/fills.py": [
+   "<module>"
+  ],
+  "eedesigncore/common/pcb_family/footprint_scoped.py": [
+   "<module>",
+   "BackdrillInfo",
+   "ComponentClasses",
+   "FootprintGateUnit",
+   "FootprintUnitInfo",
+   "Padstack",
+   "PadstackLayer",
+   "PadstackMode",
+   "PostMachining",
+   "PostMachiningMode",
+   "Stackup",
+   "StackupLayer",
+   "Variant",
+   "VariantField"
+  ],
+  "eedesigncore/common/pcb_family/loaders.py": [
+   "<module>"
+  ],
+  "eedesigncore/common/pcb_family/ordering.py": [
+   "<module>",
+   "FootprintFrame",
+   "FootprintFrame.__init__",
+   "FootprintFrame.to_board",
+   "FootprintFrame.to_board_iu",
+   "_cmp_footprint_shape",
+   "_shape_end",
+   "_shape_start",
+   "cmp_points",
+   "compare_footprint_drawings",
+   "compare_pads",
+   "drawing_type_rank",
+   "footprint_field_rank",
+   "footprint_member_layer_sets",
+   "item_layer_ordinal",
+   "item_uuid",
+   "layer_ordinal",
+   "point_iu",
+   "shape_kind",
+   "sort_footprint_drawings",
+   "sort_footprint_properties",
+   "sort_groups",
+   "sort_pads",
+   "sort_pcb_points",
+   "sort_variants",
+   "sort_zones",
+   "to_iu"
+  ],
+  "eedesigncore/common/pcb_family/poly_outline.py": [],
+  "eedesigncore/common/pcb_family/shapes.py": [
+   "<module>",
+   "PcbArc",
+   "PcbCircle",
+   "PcbCurve",
+   "PcbGroup",
+   "PcbLine",
+   "PcbPoint",
+   "PcbPoly",
+   "PcbRect",
+   "PcbText",
+   "PcbTextBox"
+  ],
+  "eedesigncore/common/pcb_family/transform.py": [
+   "<module>"
+  ],
+  "eedesigncore/common/pin_numbers.py": [
+   "<module>"
+  ],
+  "eedesigncore/common/polygon.py": [
+   "<module>",
+   "RoundedCorner"
+  ],
+  "eedesigncore/common/sch_family/__init__.py": [
+   "<module>"
+  ],
+  "eedesigncore/common/sch_family/enums.py": [
+   "<module>",
+   "PinElectricalType",
+   "PinShape",
+   "PowerType"
+  ],
+  "eedesigncore/common/sch_family/loaders.py": [
+   "<module>"
+  ],
+  "eedesigncore/common/sch_family/ordering.py": [
+   "<module>"
+  ],
+  "eedesigncore/common/sch_family/pins.py": [
+   "<module>",
+   "Pin",
+   "PinAlternate"
+  ],
+  "eedesigncore/common/sch_family/shapes.py": [
+   "<module>",
+   "SchArc",
+   "SchBezier",
+   "SchCircle",
+   "SchPolyline",
+   "SchRect"
+  ],
+  "eedesigncore/common/sch_family/symbol.py": [
+   "<module>",
+   "Symbol",
+   "SymbolUnit"
+  ],
+  "eedesigncore/common/sch_family/text.py": [
+   "<module>",
+   "SymText",
+   "SymTextBox"
+  ],
+  "eedesigncore/common/sch_family/versions.py": [
+   "<module>"
+  ],
+  "eedesigncore/common/source_reads.py": [
+   "<module>",
+   "_ReadCapture"
+  ],
+  "eedesigncore/common/text_variables.py": [
+   "<module>"
+  ],
+  "eedesigncore/common/transform.py": [
+   "<module>",
+   "Mirror",
+   "Rotation",
+   "Translation"
+  ],
+  "eedesigncore/common/uuid_ops.py": [
+   "<module>"
+  ],
+  "eedesigncore/common/writers.py": [
+   "<module>",
+   "dump_bool",
+   "dump_effects",
+   "dump_field_effects",
+   "dump_fill_pcb",
+   "dump_stroke",
+   "esc",
+   "fmt_angle",
+   "fmt_double",
+   "fmt_iu",
+   "q"
+  ],
+  "eedesigncore/comparison.py": [
+   "<module>",
+   "ContentChange",
+   "ContentComparison",
+   "_Budget",
+   "_Node"
+  ],
+  "eedesigncore/connectivity/__init__.py": [
+   "<module>"
+  ],
+  "eedesigncore/connectivity/build.py": [
+   "<module>",
+   "_Gate",
+   "_Item"
+  ],
+  "eedesigncore/connectivity/bus.py": [
+   "<module>",
+   "BusConnection",
+   "BusGroup",
+   "BusVector",
+   "ConnectionType"
+  ],
+  "eedesigncore/connectivity/bus_members.py": [
+   "<module>"
+  ],
+  "eedesigncore/connectivity/bus_propagate.py": [
+   "<module>"
+  ],
+  "eedesigncore/connectivity/connection.py": [
+   "<module>",
+   "MemberConn"
+  ],
+  "eedesigncore/connectivity/default_names.py": [
+   "<module>",
+   "UnannotatedSymbolNameNotSupported"
+  ],
+  "eedesigncore/connectivity/driver_values.py": [
+   "<module>",
+   "DriverValueMaps"
+  ],
+  "eedesigncore/connectivity/drivers.py": [
+   "<module>"
+  ],
+  "eedesigncore/connectivity/geometry.py": [
+   "<module>",
+   "PinRef",
+   "SheetGeometry"
+  ],
+  "eedesigncore/connectivity/global_names.py": [
+   "<module>",
+   "_UnionFind"
+  ],
+  "eedesigncore/connectivity/net_index.py": [
+   "<module>",
+   "NetNameIndex"
+  ],
+  "eedesigncore/connectivity/netclasses.py": [],
+  "eedesigncore/connectivity/netname.py": [
+   "<module>"
+  ],
+  "eedesigncore/connectivity/pipeline.py": [
+   "<module>",
+   "DerivedNet",
+   "Report"
+  ],
+  "eedesigncore/connectivity/power_subgraphs.py": [],
+  "eedesigncore/connectivity/process.py": [
+   "<module>"
+  ],
+  "eedesigncore/connectivity/propagate.py": [
+   "<module>"
+  ],
+  "eedesigncore/connectivity/subgraph.py": [
+   "<module>",
+   "BusNeighborLink",
+   "Driver",
+   "ItemKind",
+   "Priority",
+   "Subgraph"
+  ],
+  "eedesigncore/connectivity/units.py": [
+   "<module>"
+  ],
+  "eedesigncore/copper_layers.py": [
+   "<module>",
+   "CopperLayerChangePlan",
+   "CopperLayerReference"
+  ],
+  "eedesigncore/design_changes/__init__.py": [
+   "<module>"
+  ],
+  "eedesigncore/design_changes/__main__.py": [],
+  "eedesigncore/design_changes/adapters.py": [
+   "<module>"
+  ],
+  "eedesigncore/design_changes/compare.py": [
+   "<module>",
+   "_Frame",
+   "_Walker"
+  ],
+  "eedesigncore/design_changes/labels.py": [
+   "<module>"
+  ],
+  "eedesigncore/design_changes/nets.py": [
+   "<module>",
+   "_Net"
+  ],
+  "eedesigncore/design_changes/printouts.py": [
+   "<module>"
+  ],
+  "eedesigncore/design_changes/records.py": [
+   "<module>",
+   "DesignChange",
+   "DesignComparison"
+  ],
+  "eedesigncore/dru/__init__.py": [
+   "<module>"
+  ],
+  "eedesigncore/dru/_syntax.py": [
+   "<module>",
+   "Node"
+  ],
+  "eedesigncore/dru/models.py": [
+   "<module>",
+   "DrcBound",
+   "DrcClause",
+   "DrcConstraint",
+   "DrcConstraintType",
+   "DrcFile",
+   "DrcRule",
+   "_Retained"
+  ],
+  "eedesigncore/exceptions.py": [
+   "<module>",
+   "EmbeddedFileChecksumError",
+   "KicadParseError",
+   "KicadWriteError",
+   "LibTableResolutionError",
+   "SheetHierarchyError",
+   "ZstdBackendUnavailableError",
+   "ZstdDecompressionError"
+  ],
+  "eedesigncore/guarded_save.py": [
+   "<module>",
+   "GuardedDocument",
+   "GuardedFileResult",
+   "GuardedSaveError",
+   "GuardedSaveResult",
+   "SourceSnapshot"
+  ],
+  "eedesigncore/inspection/__init__.py": [
+   "<module>"
+  ],
+  "eedesigncore/inspection/__main__.py": [],
+  "eedesigncore/inspection/assembly.py": [
+   "<module>",
+   "AssemblyInspector"
+  ],
+  "eedesigncore/inspection/mates.py": [
+   "<module>",
+   "_ConnectorReader",
+   "_ConnectorReader._board",
+   "_ConnectorReader._pins"
+  ],
+  "eedesigncore/inspection/native.py": [
+   "<module>"
+  ],
+  "eedesigncore/inspection/portable.py": [
+   "<module>",
+   "DesignInspector",
+   "_Inspector"
+  ],
+  "eedesigncore/library/__init__.py": [
+   "<module>"
+  ],
+  "eedesigncore/library/catalog.py": [
+   "<module>",
+   "LibrarySymbolLoad"
+  ],
+  "eedesigncore/library/database.py": [
+   "<module>",
+   "RowSymbol"
+  ],
+  "eedesigncore/library/dbl.py": [
+   "<module>",
+   "DatabaseCache",
+   "DatabaseDeclaration",
+   "DatabaseFieldMapping",
+   "DatabaseLibrary",
+   "DatabaseProperties",
+   "DatabaseSource",
+   "DatabaseSubLibrary",
+   "DatabaseTableRead"
+  ],
+  "eedesigncore/library/http.py": [
+   "<module>",
+   "HttpCategory",
+   "HttpLibraryConnection",
+   "HttpLibraryError",
+   "HttpLibrarySettings",
+   "HttpLibrarySource",
+   "HttpPart",
+   "HttpPartSymbol",
+   "HttpSymbolLibrary"
+  ],
+  "eedesigncore/library/records.py": [
+   "<module>",
+   "PartRecord"
+  ],
+  "eedesigncore/library/search.py": [
+   "<module>",
+   "FieldTest",
+   "MatchReason",
+   "PartMatch",
+   "SearchTerm",
+   "_WordMatcher"
+  ],
+  "eedesigncore/mod/__init__.py": [
+   "<module>"
+  ],
+  "eedesigncore/mod/enums.py": [
+   "<module>"
+  ],
+  "eedesigncore/mod/legacy.py": [
+   "<module>"
+  ],
+  "eedesigncore/mod/loader.py": [
+   "<module>"
+  ],
+  "eedesigncore/mod/models.py": [
+   "<module>",
+   "DrillInfo",
+   "Footprint",
+   "Footprint._to_lf_string",
+   "FootprintAttrs",
+   "FootprintAttrs.has_any",
+   "FootprintPlacement",
+   "Model3D",
+   "Pad",
+   "Pad._check_kicad_invariants",
+   "PrimArc",
+   "PrimBbox",
+   "PrimCircle",
+   "PrimCurve",
+   "PrimLine",
+   "PrimPoly",
+   "PrimRect",
+   "PrimVector",
+   "TeardropParams"
+  ],
+  "eedesigncore/mod/pad_geometry.py": [
+   "<module>",
+   "PadLayerGeometry"
+  ],
+  "eedesigncore/mod/writer.py": [
+   "<module>",
+   "_dump_drawing",
+   "_dump_fp_circle",
+   "_dump_fp_line",
+   "_dump_fp_property",
+   "_dump_fp_rect",
+   "_dump_fp_text",
+   "_dump_model",
+   "_dump_pad",
+   "_dump_shape_layer",
+   "dump_mod",
+   "write_mod"
+  ],
+  "eedesigncore/netbom/__init__.py": [
+   "<module>"
+  ],
+  "eedesigncore/netbom/__main__.py": [],
+  "eedesigncore/netbom/builder.py": [
+   "<module>",
+   "_Builder"
+  ],
+  "eedesigncore/netbom/models.py": [
+   "<module>",
+   "NetbomCoverage",
+   "NetbomDocument",
+   "NetbomEvidence",
+   "NetbomRecord"
+  ],
+  "eedesigncore/netbom/source_evidence.py": [
+   "<module>",
+   "NetbomSourceFile",
+   "NetbomSourceManifest"
+  ],
+  "eedesigncore/netbom/zone_areas.py": [
+   "<module>"
+  ],
+  "eedesigncore/pcb/__init__.py": [
+   "<module>"
+  ],
+  "eedesigncore/pcb/_update_footprints.py": [
+   "<module>"
+  ],
+  "eedesigncore/pcb/_update_groups.py": [
+   "<module>"
+  ],
+  "eedesigncore/pcb/_update_metadata.py": [
+   "<module>"
+  ],
+  "eedesigncore/pcb/bbox.py": [
+   "<module>"
+  ],
+  "eedesigncore/pcb/flip.py": [
+   "<module>"
+  ],
+  "eedesigncore/pcb/layers.py": [
+   "<module>"
+  ],
+  "eedesigncore/pcb/loader.py": [
+   "<module>"
+  ],
+  "eedesigncore/pcb/machining.py": [],
+  "eedesigncore/pcb/models.py": [
+   "<module>",
+   "Board",
+   "BoardGeneral",
+   "BoardLayer",
+   "BoardStackup",
+   "BoardStackupLayer",
+   "BoardStackupSubLayer",
+   "BoardVariant",
+   "FrontBack",
+   "GenBool",
+   "GenNumber",
+   "GenPoint",
+   "GenPts",
+   "GenString",
+   "PcbGenerator",
+   "PcbTarget",
+   "PlotParams",
+   "Setup",
+   "TrackArc",
+   "TrackSegment",
+   "Via",
+   "ViaFrontBackOpt",
+   "ViaPadstack",
+   "ViaPadstackLayer"
+  ],
+  "eedesigncore/pcb/nets.py": [
+   "<module>"
+  ],
+  "eedesigncore/pcb/operations.py": [
+   "<module>",
+   "InjectedContent"
+  ],
+  "eedesigncore/pcb/ordering.py": [
+   "<module>"
+  ],
+  "eedesigncore/pcb/schematic_update.py": [
+   "<module>",
+   "BoardFootprintUpdate",
+   "BoardPadNetUpdate",
+   "BoardUpdateSelection",
+   "SchematicBoardUpdatePlan"
+  ],
+  "eedesigncore/pcb/transform.py": [
+   "<module>"
+  ],
+  "eedesigncore/pcb/update_from_schematic.py": [
+   "<module>"
+  ],
+  "eedesigncore/pcb/update_library.py": [
+   "<module>",
+   "UpdateFootprintLoad"
+  ],
+  "eedesigncore/pcb/writer.py": [
+   "<module>"
+  ],
+  "eedesigncore/pro/__init__.py": [
+   "<module>"
+  ],
+  "eedesigncore/pro/loader.py": [
+   "<module>"
+  ],
+  "eedesigncore/pro/models.py": [
+   "<module>",
+   "MetaBlock",
+   "ProjectFile",
+   "ProjectJsonFile",
+   "ProjectLocalSettings"
+  ],
+  "eedesigncore/pro/parser.py": [
+   "<module>"
+  ],
+  "eedesigncore/pro/tree.py": [
+   "<module>",
+   "JsonFloat",
+   "JsonInt",
+   "JsonTree"
+  ],
+  "eedesigncore/pro/writer.py": [
+   "<module>"
+  ],
+  "eedesigncore/project/__init__.py": [
+   "<module>"
+  ],
+  "eedesigncore/project/_update_common.py": [
+   "<module>"
+  ],
+  "eedesigncore/project/hierarchy.py": [
+   "<module>",
+   "SheetHierarchy",
+   "SheetNode",
+   "_TopLevelSheet",
+   "_WalkContext"
+  ],
+  "eedesigncore/project/netclass_patterns.py": [
+   "<module>",
+   "NetclassPattern",
+   "_Match",
+   "_Pattern"
+  ],
+  "eedesigncore/project/netclasses.py": [
+   "<module>"
+  ],
+  "eedesigncore/project/update_models.py": [
+   "<module>",
+   "DesignUpdateChange",
+   "DesignUpdateIssue",
+   "PcbUpdateOptions",
+   "PcbUpdatePlan",
+   "PcbUpdateResult",
+   "SchematicUpdateOptions",
+   "SchematicUpdatePlan",
+   "SchematicUpdateResult"
+  ],
+  "eedesigncore/render/__init__.py": [
+   "<module>"
+  ],
+  "eedesigncore/render/aperture_requirements.py": [],
+  "eedesigncore/render/apertures.py": [
+   "<module>"
+  ],
+  "eedesigncore/render/barcodes.py": [
+   "<module>"
+  ],
+  "eedesigncore/render/board_extras.py": [
+   "<module>"
+  ],
+  "eedesigncore/render/board_text.py": [
+   "<module>"
+  ],
+  "eedesigncore/render/bounds.py": [
+   "<module>",
+   "PlotBoundsPolicy",
+   "PlotFontRequest",
+   "PlotTextContext",
+   "UnsupportedPlotContent"
+  ],
+  "eedesigncore/render/compare.py": [],
+  "eedesigncore/render/dimensions.py": [
+   "<module>",
+   "PlacedText"
+  ],
+  "eedesigncore/render/directives.py": [],
+  "eedesigncore/render/dnp.py": [
+   "<module>"
+  ],
+  "eedesigncore/render/document.py": [
+   "<module>",
+   "ViewBox"
+  ],
+  "eedesigncore/render/drawing_sheet.py": [
+   "<module>"
+  ],
+  "eedesigncore/render/filled_geometry.py": [
+   "<module>"
+  ],
+  "eedesigncore/render/font_resolution.py": [],
+  "eedesigncore/render/fonts.py": [
+   "<module>",
+   "OutlineFont"
+  ],
+  "eedesigncore/render/geometry.py": [
+   "<module>",
+   "SvgShape"
+  ],
+  "eedesigncore/render/hatching.py": [],
+  "eedesigncore/render/images.py": [
+   "<module>"
+  ],
+  "eedesigncore/render/label_geometry.py": [
+   "<module>"
+  ],
+  "eedesigncore/render/pad_polygons.py": [],
+  "eedesigncore/render/pads.py": [
+   "<module>",
+   "PadFlash",
+   "PadOutline"
+  ],
+  "eedesigncore/render/schematic_labels.py": [
+   "<module>"
+  ],
+  "eedesigncore/render/schematic_metadata.py": [
+   "<module>",
+   "DrawingMetadata"
+  ],
+  "eedesigncore/render/schematic_symbols.py": [
+   "<module>"
+  ],
+  "eedesigncore/render/schematics.py": [
+   "<module>",
+   "SchematicStyle",
+   "SchematicStyle.__post_init__"
+  ],
+  "eedesigncore/render/stacked_pins.py": [],
+  "eedesigncore/render/style.py": [
+   "<module>",
+   "CliParityStyle",
+   "ElementStyle",
+   "LayerStyle",
+   "StylePolicy"
+  ],
+  "eedesigncore/render/symbol_pins.py": [
+   "<module>"
+  ],
+  "eedesigncore/render/symbols.py": [
+   "<module>",
+   "SymbolFont",
+   "SymbolStyle",
+   "SymbolStyle.__post_init__",
+   "_SymbolDrawing"
+  ],
+  "eedesigncore/render/tables.py": [
+   "<module>"
+  ],
+  "eedesigncore/render/text_boxes.py": [
+   "<module>"
+  ],
+  "eedesigncore/render/traversal.py": [
+   "<module>",
+   "BoardContent",
+   "Hole",
+   "RenderItem"
+  ],
+  "eedesigncore/render/vias.py": [
+   "<module>",
+   "ViaDiameter"
+  ],
+  "eedesigncore/sch/__init__.py": [
+   "<module>"
+  ],
+  "eedesigncore/sch/_library_update_fields.py": [
+   "<module>"
+  ],
+  "eedesigncore/sch/_library_update_pins.py": [
+   "<module>"
+  ],
+  "eedesigncore/sch/_update_net_names.py": [
+   "<module>"
+  ],
+  "eedesigncore/sch/_update_pin_swaps.py": [
+   "<module>"
+  ],
+  "eedesigncore/sch/_update_unit_swaps.py": [
+   "<module>"
+  ],
+  "eedesigncore/sch/autoplace.py": [
+   "<module>"
+  ],
+  "eedesigncore/sch/collision.py": [
+   "<module>",
+   "SchematicCollision"
+  ],
+  "eedesigncore/sch/creation.py": [
+   "<module>"
+  ],
+  "eedesigncore/sch/library_update.py": [
+   "<module>"
+  ],
+  "eedesigncore/sch/library_update_models.py": [
+   "<module>",
+   "SymbolAttributeUpdateOptions",
+   "SymbolFieldUpdateOptions",
+   "SymbolFieldUpdatePolicy",
+   "SymbolLibraryChange",
+   "SymbolLibraryFieldChange",
+   "SymbolLibraryPinChange",
+   "SymbolLibraryUpdateIssue",
+   "SymbolLibraryUpdateOptions",
+   "SymbolLibraryUpdatePlan",
+   "SymbolLibraryUpdateResult",
+   "SymbolLibraryUpdateTarget"
+  ],
+  "eedesigncore/sch/loader.py": [
+   "<module>"
+  ],
+  "eedesigncore/sch/measurement.py": [
+   "<module>",
+   "MeasuredSchematicItem",
+   "SchematicMeasurement",
+   "SchematicPartBounds"
+  ],
+  "eedesigncore/sch/models.py": [
+   "<module>",
+   "BusEntry",
+   "Group",
+   "Image",
+   "InstancePath",
+   "InstanceProject",
+   "InstanceVariant",
+   "InstanceVariantField",
+   "Junction",
+   "Label",
+   "LabelKind",
+   "Line",
+   "LineType",
+   "NoConnect",
+   "PlacedSymbol",
+   "PlacedSymbolPin",
+   "RootInstancePath",
+   "RuleArea",
+   "SchTable",
+   "SchTableCell",
+   "SchText",
+   "SchTextBox",
+   "Schematic",
+   "Sheet",
+   "SheetInstancePath",
+   "SheetInstanceProject",
+   "SheetInstances",
+   "SheetPin",
+   "SheetVariant",
+   "SheetVariantField"
+  ],
+  "eedesigncore/sch/netclasses.py": [
+   "<module>"
+  ],
+  "eedesigncore/sch/notes.py": [
+   "<module>",
+   "SchematicNote"
+  ],
+  "eedesigncore/sch/operations.py": [
+   "<module>"
+  ],
+  "eedesigncore/sch/rule_areas.py": [
+   "<module>",
+   "RuleAreaScope"
+  ],
+  "eedesigncore/sch/subsheets.py": [
+   "<module>",
+   "CreatedSubsheet"
+  ],
+  "eedesigncore/sch/tables.py": [
+   "<module>"
+  ],
+  "eedesigncore/sch/update_from_pcb.py": [
+   "<module>"
+  ],
+  "eedesigncore/sch/writer.py": [
+   "<module>"
+  ],
+  "eedesigncore/schematic_view/__init__.py": [
+   "<module>"
+  ],
+  "eedesigncore/schematic_view/assembly.py": [
+   "<module>",
+   "AssemblyStack"
+  ],
+  "eedesigncore/schematic_view/electrical.py": [
+   "<module>",
+   "ElectricalPreparation"
+  ],
+  "eedesigncore/schematic_view/inspection.py": [
+   "<module>",
+   "SchematicClassEvidence",
+   "SchematicElectricalChange",
+   "SchematicElectricalComparison",
+   "SchematicElectricalLabel",
+   "SchematicElectricalNet",
+   "SchematicElectricalPart",
+   "SchematicElectricalSnapshot"
+  ],
+  "eedesigncore/schematic_view/models.py": [
+   "<module>",
+   "SchematicBus",
+   "SchematicCoverage",
+   "SchematicIssue",
+   "SchematicNet",
+   "SchematicPage",
+   "SchematicView",
+   "ViewBounds",
+   "ViewContact",
+   "ViewItem",
+   "ViewPinSelection",
+   "ViewSource"
+  ],
+  "eedesigncore/schematic_view/native.py": [
+   "<module>"
+  ],
+  "eedesigncore/schematic_view/workspace.py": [
+   "<module>",
+   "AssemblyWorkspace",
+   "NativeAssemblyInspector"
+  ],
+  "eedesigncore/sexpr/__init__.py": [
+   "<module>"
+  ],
+  "eedesigncore/sexpr/nodes.py": [
+   "<module>",
+   "SExprNode",
+   "SExprNodeType"
+  ],
+  "eedesigncore/sexpr/parser.py": [
+   "<module>"
+  ],
+  "eedesigncore/sexpr/writer.py": [
+   "<module>",
+   "FormatMode",
+   "prettify",
+   "prettify.check_is_xy",
+   "prettify.is_whitespace",
+   "prettify.next_non_whitespace",
+   "prettify.push"
+  ],
+  "eedesigncore/sym/__init__.py": [
+   "<module>"
+  ],
+  "eedesigncore/sym/enums.py": [
+   "<module>"
+  ],
+  "eedesigncore/sym/loader.py": [
+   "<module>"
+  ],
+  "eedesigncore/sym/models.py": [
+   "<module>",
+   "SymbolLib"
+  ],
+  "eedesigncore/sym/writer.py": [
+   "<module>",
+   "_ParentIndex"
+  ],
+  "eedesigncore/tables/__init__.py": [
+   "<module>"
+  ],
+  "eedesigncore/tables/env.py": [
+   "<module>",
+   "LibTableEnvironment"
+  ],
+  "eedesigncore/tables/loader.py": [
+   "<module>"
+  ],
+  "eedesigncore/tables/models.py": [
+   "<module>",
+   "LibTable",
+   "LibTableRow"
+  ],
+  "eedesigncore/tables/resolver.py": [
+   "<module>",
+   "LibTableResolver",
+   "ResolvedLibTable",
+   "ResolvedLibrary",
+   "SkippedLibTable",
+   "_Budget"
+  ],
+  "eedesigncore/tables/writer.py": [
+   "<module>"
+  ],
+  "eedesigncore/text_resolution/__init__.py": [
+   "<module>"
+  ],
+  "eedesigncore/text_resolution/connections.py": [],
+  "eedesigncore/text_resolution/documents.py": [
+   "<module>",
+   "DocumentResolver",
+   "ResolvedDocumentText"
+  ],
+  "eedesigncore/text_resolution/engine.py": [
+   "<module>",
+   "Resolver"
+  ],
+  "eedesigncore/text_resolution/expressions.py": [
+   "<module>",
+   "Expression"
+  ],
+  "eedesigncore/text_resolution/models.py": [
+   "<module>",
+   "ResolvedText",
+   "TextDiagnostic",
+   "TextResolutionContext"
+  ],
+  "eedesigncore/text_resolution/netclasses.py": [],
+  "eedesigncore/text_resolution/runtime.py": [
+   "<module>",
+   "GitTextResolver"
+  ],
+  "eedesigncore/wks/__init__.py": [
+   "<module>"
+  ],
+  "eedesigncore/wks/io.py": [
+   "<module>"
+  ],
+  "eedesigncore/wks/layout.py": [
+   "<module>",
+   "DrawingSheetGraphics"
+  ],
+  "eedesigncore/wks/models.py": [
+   "<module>",
+   "DrawingSheet",
+   "DrawingSheetCoordinate",
+   "DrawingSheetItem",
+   "DrawingSheetSetup",
+   "DrawingSheetSetup.positive_text_size"
+  ],
+  "eedesigncore/wks/text.py": [
+   "<module>"
+  ]
+ },
+ "opened": []
+}
