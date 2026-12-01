@@ -7,6 +7,17 @@ This package tags as `v` and the version number, for example `v0.2.0`. This file
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-01
+
+### Fixed
+
+- **The 01005 chip resistor names its datasheet.** `SMD_01005` in `chip_resistors.yaml`
+  now links the Panasonic ERJ thick film catalog. Its ERJXG row (PDF page 3) gives the
+  dimensions the entry already used. The two `RESC0402X13` footprints now carry that link in
+  their `Datasheet` field; nothing else in the library changes.
+- **The size-class test compares the metric code.** It read the imperial code as a number,
+  so 01005 counted as larger than 0603. The entry itself was right.
+
 ## [0.3.0] - 2026-12-01
 
 ### Changed

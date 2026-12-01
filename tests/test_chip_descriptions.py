@@ -206,14 +206,17 @@ class TestLoadChipDescriptions:
         assert all(d.family == "resistor_chip" for d in loaded.values())
 
     def test_the_ipc_class_follows_the_0603_boundary(self):
-        """The table splits at 0603 imperial. A description on the wrong side of that line
-        would get the wrong fillet goals, and nothing else would report it."""
+        """The table splits at 0603 imperial, 1608 metric. A description on the wrong side of
+        that line would get the wrong fillet goals, and nothing else would report it.
+
+        The metric code is compared, because it grows with the size: the imperial 01005 is
+        smaller than 0603, but as a number it is larger."""
         from importlib import resources
 
         path = resources.files("eedesignfootprints.descriptions").joinpath("chip_resistors.yaml")
         for key, described in load_chip_descriptions(str(path)).items():
-            imperial = int(described.code_imperial)
-            expected = "chip_smaller_0603" if imperial < 603 else "chip_0603_and_larger"
+            metric = int(described.code_metric)
+            expected = "chip_smaller_0603" if metric < 1608 else "chip_0603_and_larger"
             assert described.ipc_class == expected, key
 
     def test_every_shipped_entry_generates_both_levels(self):

@@ -309,5 +309,8 @@ SMD_01005:
     minimum: 0.07
     maximum: 0.13
   terminal_band_mm: 0.1
+  datasheet: https://industrial.panasonic.com/cdbs/www-data/pdf/RDA0000/AOA0000C301.pdf
   notes: Three operator-supplied 01005 data sheets give one envelope, including Panasonic ERJXG and an
     RR0402M table. L 0.4 +/- 0.02, W 0.2 +/- 0.02, T 0.13 +/- 0.02, terminal 0.10 +/- 0.03 mm.
+    The datasheet link is the Panasonic ERJ thick film catalog; its dimensions table on PDF page 3,
+    row ERJXG, gives these values (read 2026-12-01).
