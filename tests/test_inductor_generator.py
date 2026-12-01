@@ -3,7 +3,6 @@
 from dataclasses import replace
 from itertools import combinations
 
-import cadquery as cq
 import pytest
 import yaml
 
@@ -18,6 +17,7 @@ from eedesignfootprints.generators.chip import asset_base_name, build_asset
 from eedesignfootprints.generators.inductor import main
 from eedesignfootprints.ipc.pads import TolerancedSize
 from eedesignfootprints.ipc.rules import load_table
+from eedesignfootprints.models import solid as cad
 from eedesignfootprints.models.inductor import build_inductor_body
 
 DESCRIPTION_PATH = resolve_description("chip_inductors")[0]
@@ -68,12 +68,12 @@ def test_inductor_asset_geometry_and_step(description, level, tmp_path, monkeypa
     assert asset.name.startswith("INDC")
     assert asset.land.g_min_mm > 0
     assert len(fp.pads) == 2
-    body = asset.body.assembly.toCompound()
-    solids = sorted(body.Solids(), key=lambda s: s.Center().x)
-    assert len(solids) == 3 and all(s.isValid() for s in solids)
+    body = asset.body.assembly.compound()
+    solids = sorted(cad.solids(body), key=lambda s: cad.center(s)[0])
+    assert len(solids) == 3 and all(cad.is_valid(s) for s in solids)
     for left, right in combinations(solids, 2):
-        assert left.intersect(right).Volume() == pytest.approx(0, abs=1e-9)
-    bounds = body.BoundingBox()
+        assert cad.volume(cad.common(left, right)) == pytest.approx(0, abs=1e-9)
+    bounds = cad.bounds(body)
     expected_mm = (
         description.body_length.maximum_mm,
         description.body_width.maximum_mm,
@@ -81,7 +81,7 @@ def test_inductor_asset_geometry_and_step(description, level, tmp_path, monkeypa
     )
     assert (bounds.xlen, bounds.ylen, bounds.zlen) == pytest.approx(expected_mm, abs=1e-7)
     assert bounds.zmin == pytest.approx(0, abs=1e-7)
-    core = solids[1].BoundingBox()
+    core = cad.bounds(solids[1])
     recess_mm = description.terminal_band_mm / 10
     assert core.zmin == pytest.approx(recess_mm, abs=1e-7)
     assert core.ylen == pytest.approx(expected_mm[1] - 2 * recess_mm, abs=1e-7)
@@ -93,7 +93,7 @@ def test_inductor_asset_geometry_and_step(description, level, tmp_path, monkeypa
         terminal_band_mm=description.terminal_band_mm,
     ).to_step(tmp_path / "second.step")
     assert first.read_bytes() == second.read_bytes()
-    saved_bounds = cq.importers.importStep(str(first)).val().BoundingBox()
+    saved_bounds = cad.bounds(cad.read_step(first)[0])
     assert (saved_bounds.xlen, saved_bounds.ylen, saved_bounds.zlen) == pytest.approx(
         expected_mm, abs=1e-7
     )

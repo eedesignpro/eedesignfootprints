@@ -2,9 +2,9 @@
 
 from itertools import combinations
 
-import cadquery as cq
 import pytest
 
+from eedesignfootprints.models import solid as cad
 from eedesignfootprints.models.qfn import build_qfn_body
 
 
@@ -25,26 +25,26 @@ def dimensions():
 
 def test_qfn_solids_and_envelope():
     body = build_qfn_body(**dimensions())
-    compound = body.assembly.toCompound()
-    bounds = compound.BoundingBox()
+    compound = body.assembly.compound()
+    bounds = cad.bounds(compound)
     assert (bounds.xlen, bounds.ylen, bounds.zlen, bounds.zmin) == pytest.approx(
         (4.0, 5.0, 0.9, 0.0), abs=1e-7
     )
-    solids = compound.Solids()
+    solids = cad.solids(compound)
     assert len(solids) == 31
-    assert all(solid.isValid() for solid in solids)
+    assert all(cad.is_valid(solid) for solid in solids)
     for first, second in combinations(solids, 2):
-        assert first.intersect(second).Volume() == pytest.approx(0, abs=1e-9)
-    pin_one = body.assembly.objects["contact_1"].obj.val().Center()
-    assert (pin_one.x, pin_one.y) == pytest.approx((-1.8, 1.75))
-    mark = body.assembly.objects["pin_one_mark"]
-    mark_bounds = mark.obj.val().BoundingBox()
+        assert cad.volume(cad.common(first, second)) == pytest.approx(0, abs=1e-9)
+    pin_one = cad.center(body.assembly.part("contact_1").shape)
+    assert pin_one[:2] == pytest.approx((-1.8, 1.75))
+    mark = body.assembly.part("pin_one_mark")
+    mark_bounds = cad.bounds(mark.shape)
     assert mark_bounds.zmax == pytest.approx(0.9)
     assert mark_bounds.xmax < 0 and mark_bounds.ymin > 0
     assert mark_bounds.xlen == pytest.approx(0.32)
     assert mark_bounds.ylen == pytest.approx(0.32)
-    case_color = body.assembly.objects["molded_body"].color.toTuple()
-    mark_color = mark.color.toTuple()
+    case_color = body.assembly.part("molded_body").color
+    mark_color = mark.color
     assert max(case_color[:3]) < 0.05
     assert min(mark_color[:3]) > 0.6
 
@@ -53,7 +53,7 @@ def test_qfn_step_repeatable(tmp_path):
     first = build_qfn_body(**dimensions()).to_step(tmp_path / "first.step")
     second = build_qfn_body(**dimensions()).to_step(tmp_path / "second.step")
     assert first.read_bytes() == second.read_bytes()
-    bounds = cq.importers.importStep(str(first)).val().BoundingBox()
+    bounds = cad.bounds(cad.read_step(first)[0])
     assert (bounds.xlen, bounds.ylen, bounds.zlen) == pytest.approx((4, 5, 0.9), abs=1e-7)
 
 

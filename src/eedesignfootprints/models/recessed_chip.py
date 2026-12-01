@@ -9,7 +9,6 @@ from __future__ import annotations
 import math
 from pathlib import Path
 
-import cadquery as cq
 from OCP.APIHeaderSection import APIHeaderSection_MakeHeader
 from OCP.IFSelect import IFSelect_ReturnStatus
 from OCP.STEPControl import STEPControl_Reader, STEPControl_Writer
@@ -20,6 +19,13 @@ from OCP.StepVisual import StepVisual_MechanicalDesignGeometricPresentationRepre
 from OCP.TCollection import TCollection_HAsciiString
 
 from eedesignfootprints.models.chip import ChipBody
+from eedesignfootprints.models.solid import (
+    Assembly,
+    Part,
+    centered_box,
+    fillet_edges_along,
+    translate,
+)
 
 CERAMIC_RECESS_FRACTION = 0.1
 """Recess and longitudinal radius as a fraction of the termination length.
@@ -110,41 +116,39 @@ def build_recessed_chip_body(
     # The recessed center must retain straight sides between its corner arcs.
     if 4 * recess_mm >= min(body_width_mm, body_height_mm):
         raise ValueError("The termination length leaves no room for the rounded ceramic center")
-    ceramic = (
-        cq.Workplane("XY")
-        .workplane(offset=recess_mm)
-        .box(
-            body_length_mm - 2 * terminal_band_mm,
-            body_width_mm - 2 * recess_mm,
-            body_height_mm - 2 * recess_mm,
-            centered=(True, True, False),
-        )
-        .edges("|X")
-        .fillet(recess_mm)
+    ceramic = fillet_edges_along(
+        centered_box(
+            (
+                body_length_mm - 2 * terminal_band_mm,
+                body_width_mm - 2 * recess_mm,
+                body_height_mm - 2 * recess_mm,
+            ),
+            z_base=recess_mm,
+        ),
+        recess_mm,
+        (1, 0, 0),
     )
     terminations = []
     for index, sign in enumerate((-1, 1), start=1):
-        end = (
-            cq.Workplane("XY")
-            .box(
-                terminal_band_mm,
-                body_width_mm,
-                body_height_mm,
-                centered=(True, True, False),
-            )
-            .translate((sign * (body_length_mm - terminal_band_mm) / 2, 0, 0))
-            .edges("|X")
-            .fillet(recess_mm)
+        end = fillet_edges_along(
+            translate(
+                centered_box((terminal_band_mm, body_width_mm, body_height_mm), z_base=0),
+                (sign * (body_length_mm - terminal_band_mm) / 2, 0, 0),
+            ),
+            recess_mm,
+            (1, 0, 0),
         )
         terminations.append((index, end))
-    assembly = cq.Assembly(name=assembly_name)
-    assembly.add(ceramic, name=center_name, color=cq.Color(*body_color))
-    for index, metal in terminations:
-        assembly.add(
-            metal,
-            name=f"termination_{index}",
-            color=cq.Color(*termination_color),
-        )
+    assembly = Assembly(
+        name=assembly_name,
+        parts=(
+            Part(center_name, ceramic, body_color),
+            *(
+                Part(f"termination_{index}", metal, termination_color)
+                for index, metal in terminations
+            ),
+        ),
+    )
     return RecessedChipBody(
         assembly=assembly,
         length_mm=body_length_mm,

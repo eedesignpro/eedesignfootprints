@@ -32,9 +32,17 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
 
-import cadquery as cq
+from eedesignfootprints.models.solid import (
+    Assembly,
+    Part,
+    bounds,
+    centered_box,
+    cut,
+    fillet_edges_along,
+    fuse,
+    translate,
+)
 
 CERAMIC_COLOR = (0.90, 0.90, 0.88)
 TERMINATION_COLOR = (0.75, 0.75, 0.78)
@@ -51,7 +59,7 @@ PIN_THICKNESS_RATIO = 0.1
 class ChipBody:
     """The built model, and the measurements a caller checks it against."""
 
-    assembly: Any
+    assembly: Assembly
     length_mm: float
     width_mm: float
     height_mm: float
@@ -63,10 +71,7 @@ class ChipBody:
 
     def to_step(self, path: Path | str) -> Path:
         """Write the model as STEP, in millimeters. Returns the path written."""
-        out = Path(path)
-        out.parent.mkdir(parents=True, exist_ok=True)
-        self.assembly.export(str(out), exportType="STEP", unit="MM")
-        return out
+        return self.assembly.to_step(path)
 
     def to_step_bytes(self, scratch_dir: Path | str) -> bytes:
         """Return the STEP payload, writing through ``scratch_dir``.
@@ -139,58 +144,50 @@ def build_chip_body(
         )
 
     # The ceramic, inset so the termination metal shows on the end, top and bottom.
-    case = (
-        cq.Workplane("XY")
-        .workplane(offset=pin_thickness)
-        .box(
-            body_length_mm - 2 * pin_thickness,
-            body_width_mm,
-            body_height_mm - 2 * pin_thickness,
-            centered=(True, True, False),
-        )
+    case = centered_box(
+        (body_length_mm - 2 * pin_thickness, body_width_mm, body_height_mm - 2 * pin_thickness),
+        z_base=pin_thickness,
     )
 
     # The resistive film, between the two terminations. It butts the ceramic and overlaps
     # nothing: the ceramic top sits at exactly this slab's underside.
-    film = (
-        cq.Workplane("XY")
-        .workplane(offset=body_height_mm - pin_thickness)
-        .box(
-            body_length_mm - 2 * terminal_band_mm,
-            body_width_mm,
-            pin_thickness,
-            centered=(True, True, False),
-        )
+    film = centered_box(
+        (body_length_mm - 2 * terminal_band_mm, body_width_mm, pin_thickness),
+        z_base=body_height_mm - pin_thickness,
     )
 
     # Full-height end blocks, then the ceramic is removed from them. Without the cut the
     # two solids interpenetrate and the render shows artifacts.
     pins = None
     for sign in (-1, 1):
-        block = cq.Workplane("XY").box(terminal_band_mm, body_width_mm, body_height_mm)
+        block = centered_box((terminal_band_mm, body_width_mm, body_height_mm))
         if fillet > 0:
-            block = block.edges("|Y").fillet(fillet)
-        block = block.translate(
-            (sign * (body_length_mm - terminal_band_mm) / 2, 0, body_height_mm / 2)
+            block = fillet_edges_along(block, fillet, (0, 1, 0))
+        block = translate(
+            block, (sign * (body_length_mm - terminal_band_mm) / 2, 0, body_height_mm / 2)
         )
-        pins = block if pins is None else pins.union(block)
+        pins = block if pins is None else fuse(pins, block)
 
     assert pins is not None
-    pins = pins.cut(case)
+    pins = cut(pins, case)
 
-    assembly = cq.Assembly()
-    assembly.add(case, name="ceramic", color=cq.Color(*CERAMIC_COLOR))
-    assembly.add(film, name="film", color=cq.Color(*FILM_COLOR))
-    assembly.add(pins, name="terminations", color=cq.Color(*TERMINATION_COLOR))
+    assembly = Assembly(
+        name="chip",
+        parts=(
+            Part("ceramic", case, CERAMIC_COLOR),
+            Part("film", film, FILM_COLOR),
+            Part("terminations", pins, TERMINATION_COLOR),
+        ),
+    )
 
-    bounds = assembly.toCompound().BoundingBox()
+    box = bounds(assembly.compound())
     return ChipBody(
         assembly=assembly,
         length_mm=body_length_mm,
         width_mm=body_width_mm,
         height_mm=body_height_mm,
-        overall_width_mm=bounds.ylen,
-        overall_height_mm=bounds.zlen,
+        overall_width_mm=box.ylen,
+        overall_height_mm=box.zlen,
         terminal_band_mm=terminal_band_mm,
         pin_thickness_mm=pin_thickness,
         edge_fillet_mm=fillet,

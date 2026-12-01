@@ -2,10 +2,12 @@
 
 All notable changes to `eedesignfootprints` are recorded here.
 
-This package tags as `eedesignfootprints-v`. This file and `VERSION` carry the bare version
-number.
+This package tags as `v` and the version number, for example `v0.2.0`. This file and
+`VERSION` carry the bare version number.
 
 ## [Unreleased]
+
+## [0.2.0] - 2026-12-01
 
 ### Added
 
@@ -19,6 +21,13 @@ number.
 
 ### Changed
 
+- **CadQuery and CasADi are no longer dependencies.** `import cadquery` loads CasADi, and
+  the CasADi wheel ships METIS 4.0.3, whose license allows commercial use only for
+  evaluation. The model builders now call Open CASCADE directly through `cadquery-ocp`
+  7.9.3.1.1, the same kernel version that CadQuery 2.8.0 used, with the same operations.
+  The new module `eedesignfootprints.models.solid` holds them. A model's `assembly` is now
+  an `eedesignfootprints.models.solid.Assembly`, not a CadQuery assembly. An install no
+  longer brings CasADi, NLopt, SciPy, Numba, ezdxf or the trame viewer packages.
 - **The footprint writer is `eedesigncore` 0.38.0.** It is the published form of
   `kicad-file-io`, under a new name. The pin moves from `kicad-file-io` 0.11.2, and every
   import uses the new name.

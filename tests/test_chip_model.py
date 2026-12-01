@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import pytest
 
+from eedesignfootprints.models import solid as cad
 from eedesignfootprints.models.chip import PIN_THICKNESS_RATIO, build_chip_body
 
 BODY = {
@@ -33,17 +34,17 @@ class TestBuildChipBody:
     def test_no_two_solids_overlap(self, body):
         """The defining property. Summed volume above the bounding box means two solids
         interpenetrate, which is what produced render artifacts before `pins.cut(case)`."""
-        compound = body.assembly.toCompound()
-        bounds = compound.BoundingBox()
+        compound = body.assembly.compound()
+        bounds = cad.bounds(compound)
         box_volume = bounds.xlen * bounds.ylen * bounds.zlen
-        solid_volume = sum(s.Volume() for s in compound.Solids())
+        solid_volume = sum(cad.volume(s) for s in cad.solids(compound))
         assert solid_volume <= box_volume + 1e-9
 
     def test_the_volume_matches_the_kicad_model(self, body):
         """KiCad ships R_0402_1005Metric.step at 0.163448 mm^3 for this body. Measured
         2026-08-31 against
         `C:/Program Files/KiCad/10.0/share/kicad/3dmodels/Resistor_SMD.3dshapes`."""
-        volume = sum(s.Volume() for s in body.assembly.toCompound().Solids())
+        volume = sum(cad.volume(s) for s in cad.solids(body.assembly.compound()))
         assert volume == pytest.approx(0.163448, abs=1e-5)
 
     def test_the_termination_metal_defaults_to_a_tenth_of_the_height(self, body):
@@ -54,17 +55,17 @@ class TestBuildChipBody:
 
     def test_the_body_sits_on_the_seating_plane(self, body):
         """Z zero is the board. A model that floats or sinks renders wrong in 3D."""
-        bounds = body.assembly.toCompound().BoundingBox()
+        bounds = cad.bounds(body.assembly.compound())
         assert bounds.zmin == pytest.approx(0.0, abs=1e-9)
 
     def test_the_body_is_centred_in_x_and_y(self, body):
-        bounds = body.assembly.toCompound().BoundingBox()
+        bounds = cad.bounds(body.assembly.compound())
         assert bounds.xmin == pytest.approx(-bounds.xmax)
         assert bounds.ymin == pytest.approx(-bounds.ymax)
 
     def test_the_length_is_not_grown_by_the_caps(self, body):
         """A cap reaches inward along X, so it must not extend the body."""
-        bounds = body.assembly.toCompound().BoundingBox()
+        bounds = cad.bounds(body.assembly.compound())
         assert bounds.xlen == pytest.approx(1.0)
 
     @pytest.mark.parametrize(

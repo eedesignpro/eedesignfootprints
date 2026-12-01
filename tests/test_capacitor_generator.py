@@ -6,7 +6,6 @@ import math
 from dataclasses import replace
 from itertools import combinations
 
-import cadquery as cq
 import pytest
 
 from eedesignfootprints.conventions import GENERATOR_FIELD, HEIGHT_BASIS_FIELD, get_field
@@ -19,6 +18,7 @@ from eedesignfootprints.generators.capacitor import main
 from eedesignfootprints.generators.chip import asset_base_name, build_asset, generate
 from eedesignfootprints.ipc.pads import TolerancedSize
 from eedesignfootprints.ipc.rules import load_table
+from eedesignfootprints.models import solid as cad
 from eedesignfootprints.models.capacitor import build_capacitor_body
 
 DESCRIPTIONS = load_chip_descriptions(resolve_description("chip_capacitors")[0])
@@ -85,13 +85,13 @@ def test_all_capacitor_assets(description, level, tmp_path, monkeypatch):
     assert asset.land.g_min_mm > 0
     assert asset.land.pad_width_mm > 0
     assert asset.land.pad_height_mm > 0
-    body = asset.body.assembly.toCompound()
-    solids = body.Solids()
+    body = asset.body.assembly.compound()
+    solids = cad.solids(body)
     assert len(solids) == 3
-    assert all(s.isValid() for s in solids)
+    assert all(cad.is_valid(s) for s in solids)
     for left, right in combinations(solids, 2):
-        assert left.intersect(right).Volume() == pytest.approx(0, abs=1e-9)
-    bounds = body.BoundingBox()
+        assert cad.volume(cad.common(left, right)) == pytest.approx(0, abs=1e-9)
+    bounds = cad.bounds(body)
     assert (bounds.xlen, bounds.ylen, bounds.zlen) == pytest.approx(
         (
             description.body_length.maximum_mm,
@@ -109,7 +109,7 @@ def test_all_capacitor_assets(description, level, tmp_path, monkeypatch):
         terminal_band_mm=description.terminal_band_mm,
     ).to_step(tmp_path / "rebuilt.step")
     assert saved.read_bytes() == rebuilt.read_bytes()
-    restored = cq.importers.importStep(str(saved)).val().BoundingBox()
+    restored = cad.bounds(cad.read_step(saved)[0])
     assert (restored.xlen, restored.ylen, restored.zlen) == pytest.approx(
         (bounds.xlen, bounds.ylen, bounds.zlen), abs=1e-7
     )
@@ -146,27 +146,27 @@ def test_recessed_ceramic_and_constant_end_cross_sections(description):
         body_height_mm=height_mm,
         terminal_band_mm=band_mm,
     )
-    solids = sorted(body.assembly.toCompound().Solids(), key=lambda solid: solid.Center().x)
+    solids = sorted(cad.solids(body.assembly.compound()), key=lambda solid: cad.center(solid)[0])
     assert len(solids) == 3
-    center = solids[1].BoundingBox()
+    center = cad.bounds(solids[1])
     assert (center.xlen, center.ylen, center.zlen, center.zmin) == pytest.approx(
         (length_mm - 2 * band_mm, width_mm - 2 * radius_mm, height_mm - 2 * radius_mm, radius_mm),
         abs=1e-7,
     )
     for index, solid in enumerate(solids):
-        assert solid.isValid()
-        bounds = solid.BoundingBox()
+        assert cad.is_valid(solid)
+        bounds = cad.bounds(solid)
         # A constant rounded rectangle removes four square-minus-quarter-circle corners.
         expected_volume_mm3 = bounds.xlen * (
             bounds.ylen * bounds.zlen - (4 - math.pi) * radius_mm**2
         )
-        assert solid.Volume() == pytest.approx(expected_volume_mm3, rel=1e-7)
+        assert cad.volume(solid) == pytest.approx(expected_volume_mm3, rel=1e-7)
         if index != 1:
             assert (bounds.xlen, bounds.ylen, bounds.zlen, bounds.zmin) == pytest.approx(
                 (band_mm, width_mm, height_mm, 0), abs=1e-7
             )
     for left, right in combinations(solids, 2):
-        assert left.intersect(right).Volume() == pytest.approx(0, abs=1e-9)
+        assert cad.volume(cad.common(left, right)) == pytest.approx(0, abs=1e-9)
 
 
 def test_termination_recess_must_fit_the_body():

@@ -84,15 +84,15 @@ class TestApplyTransform:
 @pytest.fixture(scope="module")
 def asymmetric_step_bytes() -> bytes:
     """STEP bytes for the 3 x 1 x 0.5 box with a corner on the origin."""
-    cq = pytest.importorskip("cadquery")
     import os
     import tempfile
 
-    box = cq.Workplane("XY").box(3, 1, 0.5, centered=False)
+    from eedesignfootprints.models.solid import Assembly, Part, box
+
     folder = tempfile.mkdtemp()
     path = os.path.join(folder, "asymmetric.step")
     try:
-        cq.exporters.export(box, path)
+        Assembly("asymmetric", (Part("box", box((3, 1, 0.5)), (0.5, 0.5, 0.5)),)).to_step(path)
         with open(path, "rb") as handle:
             return handle.read()
     finally:

@@ -73,6 +73,6 @@ Reusing a name writes over the existing file with that name, not a second indepe
 
 ## Windows shutdown
 
-CasADi 3.8.0 crashes at shutdown when CadQuery also loads NLopt on Windows.
-This project pins CasADi 3.8.1, which includes the upstream correction.
-The regression check verifies normal process shutdown, not only successful model assertions.
+The model builders call Open CASCADE through `cadquery-ocp` and load no solver library.
+The regression check verifies normal process shutdown after the native import, and that
+CadQuery, CasADi and NLopt are not loaded.

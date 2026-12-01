@@ -12,3 +12,6 @@ htmlcov/
 
 # Review galleries. A generator writes them here by default.
 .preview/
+
+# Claude Code worktrees and local agent state.
+.claude/

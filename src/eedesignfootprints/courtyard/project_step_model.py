@@ -9,37 +9,35 @@ import math
 import os
 import re
 import tempfile
-from typing import Any
 
 from shapely.geometry import MultiPoint
 from shapely.geometry.base import BaseGeometry
 
-_TESSELLATION_TOLERANCE_MM = 0.1  # cadquery chord tolerance for STEP vertex sampling
+from eedesignfootprints.models.solid import mesh_vertices, read_step, vertex_points
+
+_TESSELLATION_TOLERANCE_MM = 0.1  # chord tolerance of the mesh that samples the STEP model
 
 
 def _load_vertices(step_bytes: bytes) -> list:
-    """Return [(x, y, z), ...] from the STEP bytes via cadquery tessellation;
-    falls back to a regex parse of CARTESIAN_POINT lines.
+    """Return [(x, y, z), ...] from the STEP bytes via an Open CASCADE mesh.
+
+    Falls back to the model's vertices when the mesh fails, and to a regex parse of
+    CARTESIAN_POINT lines when the file holds no shape.
     """
+    with tempfile.NamedTemporaryFile(suffix=".step", delete=False) as f:
+        f.write(step_bytes)
+        temp = f.name
     try:
-        import cadquery as cq
-    except ImportError:
-        pass
-    else:
-        with tempfile.NamedTemporaryFile(suffix=".step", delete=False) as f:
-            f.write(step_bytes)
-            temp = f.name
+        roots = read_step(temp)
+    finally:
+        os.unlink(temp)
+    if roots:
+        # The first root shape only. CadQuery's importer, used here before, did the same.
+        shape = roots[0]
         try:
-            result = cq.importers.importStep(temp)
-            shape: Any = result.val()  # cadquery's union type - treat as duck-typed
-            try:
-                vertices, _ = shape.tessellate(_TESSELLATION_TOLERANCE_MM)
-                return [(v.x, v.y, v.z) for v in vertices]
-            except Exception:
-                vals: list[Any] = result.vertices().vals()
-                return [(v.X, v.Y, v.Z) for v in vals]
-        finally:
-            os.unlink(temp)
+            return mesh_vertices(shape, _TESSELLATION_TOLERANCE_MM)
+        except Exception:
+            return vertex_points(shape)
 
     text = step_bytes.decode("ascii", errors="ignore")
     pattern = re.compile(

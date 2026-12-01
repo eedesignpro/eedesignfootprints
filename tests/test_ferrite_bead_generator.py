@@ -13,6 +13,7 @@ from eedesignfootprints.descriptions.chip import (
 from eedesignfootprints.generators.chip import asset_base_name, build_asset
 from eedesignfootprints.generators.ferrite_bead import main
 from eedesignfootprints.ipc.rules import load_table
+from eedesignfootprints.models import solid as cad
 
 DESCRIPTIONS = load_chip_descriptions(resolve_description("chip_ferrite_beads")[0])
 
@@ -35,9 +36,9 @@ def test_separate_family_identity_and_valid_asset(description, tmp_path, monkeyp
             "eedesignfootprints:ferrite_bead@0.1.0+g123abcd"
         )
         assert get_field(asset.footprint, HEIGHT_BASIS_FIELD) == "maximum"
-        body = asset.body.assembly.toCompound()
-        assert all(s.isValid() for s in body.Solids())
-        bounds = body.BoundingBox()
+        body = asset.body.assembly.compound()
+        assert all(cad.is_valid(s) for s in cad.solids(body))
+        bounds = cad.bounds(body)
         assert (bounds.xlen, bounds.ylen, bounds.zlen) == pytest.approx(
             (
                 description.body_length.maximum_mm,

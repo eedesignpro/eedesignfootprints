@@ -38,7 +38,7 @@ also installs the `eedesignfootprints-courtyard` command. See `README.md` for th
 
 - zstandard, use to perform decompress functions. 
 
-- cadquery, open-source Python library used to building parametric 3D CAD models. It uses the Open CASCADE Technology. 
+- cadquery-ocp, the Python bindings of the Open CASCADE Technology CAD kernel. It reads the 3D model as STEP and meshes it.
 
 ## Current Functions: 
 - The courtyard will first try to look for and reuse the existing Altium courtyard, provided that both the assembly layer and the projected 2D layer both fit in that courtyard. 

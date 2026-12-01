@@ -9,12 +9,20 @@ from __future__ import annotations
 import math
 from itertools import combinations
 
-import cadquery as cq
-
 from eedesignfootprints.models.recessed_chip import RecessedChipBody
+from eedesignfootprints.models.solid import (
+    Assembly,
+    Part,
+    centered_box,
+    chamfer_top_edges,
+    cut,
+    cylinder_z,
+    translate,
+)
 
 MOLDED_BODY_COLOR = (0.025, 0.025, 0.028)
 PIN_ONE_MARK_COLOR = (0.65, 0.65, 0.62)
+CONTACT_COLOR = (0.75, 0.75, 0.78)
 PIN_ONE_RADIUS_FRACTION = 0.04
 """Mark radius as a fraction of the smaller body side, for visual identification."""
 
@@ -96,45 +104,42 @@ def build_qfn_body(
             raise ValueError("Physical metal contacts must have a positive gap")
 
     chamfer_mm = min(body_x_mm, body_y_mm, height_mm - metal_thickness_mm) * 0.04
-    case = (
-        cq.Workplane("XY")
-        .box(body_x_mm, body_y_mm, height_mm - standoff_mm, centered=(True, True, False))
-        .translate((0, 0, standoff_mm))
-        .edges(">Z")
-        .chamfer(chamfer_mm)
+    case = chamfer_top_edges(
+        translate(
+            centered_box((body_x_mm, body_y_mm, height_mm - standoff_mm), z_base=0),
+            (0, 0, standoff_mm),
+        ),
+        chamfer_mm,
     )
     # A shallow contrasting inlay represents the package identification mark.
     # Its top is flush. It does not change the package clearance envelope.
     radius_mm = min(body_x_mm, body_y_mm) * PIN_ONE_RADIUS_FRACTION
     depth_mm = min(height_mm - metal_thickness_mm, radius_mm) * 0.25
-    pin_one_mark = (
-        cq.Workplane("XY")
-        .circle(radius_mm)
-        .extrude(depth_mm)
-        .translate(
-            (
-                -body_x_mm / 2 + 3 * radius_mm + chamfer_mm,
-                body_y_mm / 2 - 3 * radius_mm - chamfer_mm,
-                height_mm - depth_mm,
-            )
-        )
+    pin_one_mark = translate(
+        cylinder_z(radius_mm, depth_mm, (0, 0, 0)),
+        (
+            -body_x_mm / 2 + 3 * radius_mm + chamfer_mm,
+            body_y_mm / 2 - 3 * radius_mm - chamfer_mm,
+            height_mm - depth_mm,
+        ),
     )
-    case = case.cut(pin_one_mark)
+    case = cut(case, pin_one_mark)
     metals = []
     for x_mm, y_mm, length_mm, width_mm in rectangles:
-        metal = (
-            cq.Workplane("XY")
-            .box(length_mm, width_mm, metal_thickness_mm, centered=(True, True, False))
-            .translate((x_mm, y_mm, 0))
+        metal = translate(
+            centered_box((length_mm, width_mm, metal_thickness_mm), z_base=0),
+            (x_mm, y_mm, 0),
         )
-        case = case.cut(metal)
+        case = cut(case, metal)
         metals.append(metal)
-    assembly = cq.Assembly(name="qfn")
-    assembly.add(case, name="molded_body", color=cq.Color(*MOLDED_BODY_COLOR))
-    assembly.add(pin_one_mark, name="pin_one_mark", color=cq.Color(*PIN_ONE_MARK_COLOR))
+    parts = [
+        Part("molded_body", case, MOLDED_BODY_COLOR),
+        Part("pin_one_mark", pin_one_mark, PIN_ONE_MARK_COLOR),
+    ]
     for number, metal in enumerate(metals, start=1):
         name = "exposed_pad" if number == len(metals) else f"contact_{number}"
-        assembly.add(metal, name=name, color=cq.Color(0.75, 0.75, 0.78))
+        parts.append(Part(name, metal, CONTACT_COLOR))
+    assembly = Assembly(name="qfn", parts=tuple(parts))
     return QfnBody(
         assembly=assembly,
         length_mm=body_x_mm,
