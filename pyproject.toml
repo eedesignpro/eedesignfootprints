@@ -40,7 +40,7 @@ classifiers = [
 # of the courtyard. `zstandard` unpacks a 3D model embedded in a footprint file. Both keep
 # the ranges that the separate package declared.
 dependencies = [
-    "eedesigncore==0.38.0",
+    "eedesigncore==0.46.3",
     "cadquery-ocp==7.9.3.1.1",
     "PyYAML>=6.0.2,<7",
     "shapely>=2.0",
@@ -80,7 +80,7 @@ packages = ["src/eedesignfootprints"]
 # Named explicitly so `python -m build` does not ship context/ or .claude/, which hatchling
 # would otherwise include by default.
 [tool.hatch.build.targets.sdist]
-include = ["src", "tests", "scripts", "VERSION", "README.md", "pyproject.toml", "LICENSE", "CHANGELOG.md"]
+include = ["src", "tests", "licenses", "scripts", "VERSION", "README.md", "pyproject.toml", "LICENSE", "CHANGELOG.md"]
 
 [tool.ruff]
 target-version = "py312"

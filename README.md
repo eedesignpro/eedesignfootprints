@@ -151,6 +151,10 @@ Besides the four fields KiCad requires, each footprint carries hidden fields:
 Some tests need a local KiCad install or the `kicad-cli` program. Those tests skip when the
 item is absent.
 
+`tests/test_dependency_licenses.py` checks the license of every installed dependency
+against `licenses/dependencies.toml`. It fails on a dependency that is not in that list, on
+a changed declared license, and on a license that limits use.
+
 ## Upgrading
 
 `CHANGELOG.md` records every change. Read it before you move to a newer version. A change

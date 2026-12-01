@@ -15,6 +15,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
+from OCP.APIHeaderSection import APIHeaderSection_MakeHeader
 from OCP.BinXCAFDrivers import BinXCAFDrivers
 from OCP.Bnd import Bnd_Box
 from OCP.BRep import BRep_Tool
@@ -46,8 +47,12 @@ from OCP.Interface import Interface_Static
 from OCP.Quantity import Quantity_Color, Quantity_ColorRGBA, Quantity_TypeOfColor
 from OCP.ShapeUpgrade import ShapeUpgrade_UnifySameDomain
 from OCP.STEPCAFControl import STEPCAFControl_Writer
-from OCP.STEPControl import STEPControl_Reader, STEPControl_StepModelType
-from OCP.TCollection import TCollection_ExtendedString
+from OCP.STEPControl import STEPControl_Reader, STEPControl_StepModelType, STEPControl_Writer
+from OCP.StepData import StepData_StepModel
+from OCP.StepRepr import StepRepr_NextAssemblyUsageOccurrence
+from OCP.StepShape import StepShape_ManifoldSolidBrep
+from OCP.StepVisual import StepVisual_MechanicalDesignGeometricPresentationRepresentation
+from OCP.TCollection import TCollection_ExtendedString, TCollection_HAsciiString
 from OCP.TDataStd import TDataStd_Name
 from OCP.TDF import TDF_Label
 from OCP.TDocStd import TDocStd_Document
@@ -310,7 +315,10 @@ class Assembly:
         return compound([part.shape for part in self.parts])
 
     def to_step(self, path: Path | str) -> Path:
-        """Write the assembly as STEP AP214, in millimeters, with names and colors."""
+        """Write the assembly as STEP AP214, in millimeters, with names and colors.
+
+        Two runs write the same bytes: see `make_step_reproducible`.
+        """
         out = Path(path)
         out.parent.mkdir(parents=True, exist_ok=True)
         writer = STEPCAFControl_Writer(XSControl_WorkSession(), False)
@@ -325,6 +333,7 @@ class Assembly:
         writer.Transfer(self._document(), STEPControl_StepModelType.STEPControl_AsIs)
         if writer.Write(str(out)) != IFSelect_ReturnStatus.IFSelect_RetDone:
             raise ValueError(f"Cannot write the STEP model {out}")
+        make_step_reproducible(out)
         return out
 
     def _document(self) -> TDocStd_Document:
@@ -351,6 +360,58 @@ class Assembly:
         _set_name(top, self.name)
         shapes.UpdateAssemblies()
         return doc
+
+
+def make_step_reproducible(path: Path | str) -> None:
+    """Rewrite a STEP file so that two runs of the same model give the same bytes.
+
+    Open CASCADE writes the current time in the header, and the order of its color groups
+    changes between runs. This sets a fixed timestamp, numbers the assembly occurrences in
+    order, and writes the color groups in the order of the solids they color. Geometry and
+    color values do not change. Open CASCADE reads and writes the file; no text replacement
+    is used. The epoch is a reproducibility marker, not a manufacturing date.
+    """
+    out = Path(path)
+    reader = STEPControl_Reader()
+    if reader.ReadFile(str(out)) != IFSelect_ReturnStatus.IFSelect_RetDone:
+        raise ValueError(f"Cannot read the STEP model {out}")
+    header = APIHeaderSection_MakeHeader(reader.StepModel())
+    header.SetTimeStamp(TCollection_HAsciiString("1970-01-01T00:00:00"))
+    source = reader.StepModel()
+    ordered = StepData_StepModel()
+    ordered.SetProtocol(source.Protocol())
+    headers = source.Header()
+    while headers.More():
+        ordered.AddHeaderEntity(headers.Value())
+        headers.Next()
+    presentations = []
+    entity_order = {}
+    in_presentations = False
+    occurrence = 0
+    for index in range(1, source.NbEntities() + 1):
+        entity = source.Value(index)
+        if isinstance(entity, StepShape_ManifoldSolidBrep):
+            entity_order[entity] = index
+        if isinstance(entity, StepRepr_NextAssemblyUsageOccurrence):
+            occurrence += 1
+            entity.SetId(TCollection_HAsciiString(str(occurrence)))
+        if isinstance(entity, StepVisual_MechanicalDesignGeometricPresentationRepresentation):
+            in_presentations = True
+            presentations.append(entity)
+        if not in_presentations:
+            ordered.AddEntity(entity)
+    # Open CASCADE color-group order can change between exports. Keep their
+    # referenced solid order instead. Its own graph traversal writes each
+    # group's color references without changing geometry or color values.
+    presentations.sort(key=lambda entity: entity_order[entity.ItemsValue(1).Item()])
+    for presentation in presentations:
+        ordered.AddWithRefs(presentation)
+    if ordered.NbEntities() != source.NbEntities():
+        raise ValueError(f"The STEP model {out} contains unsupported entity groups")
+    reader.WS().SetModel(ordered)
+    writer = STEPControl_Writer(reader.WS(), False)
+    if writer.Write(str(out)) != IFSelect_ReturnStatus.IFSelect_RetDone:
+        raise ValueError(f"Cannot write the STEP model {out} with a fixed timestamp")
 
 
 def _set_name(label: TDF_Label, name: str) -> None:

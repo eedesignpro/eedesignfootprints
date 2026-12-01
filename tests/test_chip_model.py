@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import subprocess
+import sys
+
 import pytest
 
 from eedesignfootprints.models import solid as cad
@@ -109,3 +112,19 @@ class TestStepExport:
         payload = body.to_step_bytes(tmp_path)
         assert payload.startswith(b"ISO-10303-21;")
         assert len(payload) > 1000
+
+
+def test_separate_processes_write_identical_step_bytes(tmp_path):
+    """Open CASCADE orders color groups differently in each process. The writer fixes it."""
+    script = (
+        "import sys; from eedesignfootprints.models.chip import build_chip_body; "
+        "build_chip_body(body_length_mm=1.6, body_width_mm=0.8, body_height_mm=0.45, "
+        "terminal_band_mm=0.3).to_step(sys.argv[1])"
+    )
+    paths = [tmp_path / f"run{index}.step" for index in range(3)]
+    for path in paths:
+        subprocess.run([sys.executable, "-c", script, str(path)], check=True, timeout=120)
+    first = paths[0].read_bytes()
+    assert all(path.read_bytes() == first for path in paths[1:])
+    assert b"1970-01-01T00:00:00" in first
+    assert b"COLOUR_RGB" in first

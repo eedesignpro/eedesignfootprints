@@ -2,7 +2,8 @@
 Unit tests for eedesignfootprints.courtyard.exporter.
 
 Coverage:
-- Number text: a courtyard write keeps every number outside the courtyard byte for byte.
+- Number text: a courtyard write keeps every number outside the courtyard byte for byte,
+  against the same file as eedesigncore writes it.
   The old writer rounded each number to six significant figures, for example
   12.345678 to 12.3457 and -101.6125 to -101.612.
 - Courtyard swap: the old courtyard goes, the new one comes in.
@@ -53,8 +54,13 @@ def precise_copy(tmp_path: Path) -> Path:
 
 
 class TestNumberText:
-    def test_numbers_outside_the_courtyard_keep_their_text(self, precise_copy):
-        before = precise_copy.read_bytes()
+    def test_numbers_outside_the_courtyard_keep_their_text(self, precise_copy, tmp_path):
+        # The reference is the same file as eedesigncore writes it, which is the text that
+        # KiCad 10 writes. An older footprint gains KiCad 10's mandatory fields and pad
+        # layer order there, as it does when KiCad 10 saves it.
+        reference = tmp_path / "reference.kicad_mod"
+        Footprint.from_file(precise_copy).to_file(reference)
+        before = reference.read_bytes()
 
         result = CourtyardGenerator().process_file(precise_copy)
         assert result.written is True
@@ -68,7 +74,7 @@ class TestNumberText:
         assert b"12.3457 " not in after
         assert b"-101.612)" not in after and b"-101.612 " not in after
 
-        # Every item that is not on the courtyard layer is byte-identical and in order.
+        # Every item that is not on the courtyard layer is byte-identical to the reference.
         assert _without_courtyard(_top_level_blocks(after)) == _without_courtyard(
             _top_level_blocks(before)
         )

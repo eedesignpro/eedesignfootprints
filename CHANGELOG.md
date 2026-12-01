@@ -7,6 +7,34 @@ This package tags as `v` and the version number, for example `v0.2.0`. This file
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-01
+
+### Changed
+
+- **The footprint writer is `eedesigncore` 0.46.3.** The pin moves from 0.38.0. The full
+  library builds to the same footprints and models with both versions. One behaviour
+  changes: `eedesignfootprints-courtyard` and `add_courtyard` now write an older footprint
+  in KiCad 10's form, as KiCad 10 saves it. A KiCad 9 file gains the empty `Datasheet` and
+  `Description` fields and KiCad 10's pad layer order.
+
+### Fixed
+
+- **Every 3D model writes the same STEP bytes on every run.** The chip resistor models
+  wrote the current time and an order of color groups that changed between processes.
+  `Assembly.to_step` now sets a fixed timestamp and a fixed order for every model, through
+  the new `eedesignfootprints.models.solid.make_step_reproducible`. The capacitor,
+  inductor, ferrite bead and QFN models had this already. `RecessedChipBody` remains, and
+  adds nothing to `ChipBody` now.
+
+### Added
+
+- **A test checks the license of every installed dependency.**
+  `tests/test_dependency_licenses.py` compares the installed requirement tree with
+  `licenses/dependencies.toml`, the licenses read upstream on 2026-12-01. It fails on a
+  dependency that is not in the list, on a changed declared license, and on a license that
+  limits use, such as METIS 4 in casadi. Copyleft licenses pass. The sdist now includes
+  `licenses/`.
+
 ## [0.2.0] - 2026-12-01
 
 ### Added

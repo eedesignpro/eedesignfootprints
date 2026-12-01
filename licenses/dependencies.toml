@@ -1,0 +1,242 @@
+# Reviewed licenses of every distribution this package installs, at runtime and with the
+# extras named in `checked_extras`. tests/test_dependency_licenses.py reads this file.
+#
+# The bar: any use, commercial work included, must be free. Copyleft licenses (LGPL, GPL,
+# MPL) pass. A license that limits use itself (non-commercial, evaluation only) fails.
+#
+# Each entry was read from the upstream project at `audited_version`, on Windows x86-64
+# wheels, on 2026-12-01. `declared` is the license the installed metadata states; the test
+# fails when it changes, when a distribution is not listed here, or when one listed under
+# [restricted] is installed. A new version with the same declared license passes, so a
+# component newly bundled inside a known wheel is not caught by this test.
+
+package = "eedesignfootprints"
+checked_extras = []
+
+[restricted.casadi]
+reason = "The wheel ships METIS 4.0.3 (libcoinmetis-2.dll), whose license allows commercial use only for evaluation."
+evidence = "https://github.com/casadi/casadi/blob/3.8.1/misc/metis-external/metis-4.0/LICENSE (shipped as casadi/include/licenses/metis-external/metis-4.0/LICENSE)"
+
+[restricted.cadquery]
+reason = "`import cadquery` loads casadi (see casadi)."
+evidence = "https://github.com/CadQuery/cadquery/blob/v2.8.0/cadquery/occ_impl/solver.py#L17"
+
+[reviewed."annotated-types"]
+declared = "MIT"
+license = "MIT"
+audited_version = "0.8.0"
+evidence = "https://github.com/annotated-types/annotated-types"
+source = "license file in the annotated-types 0.8.0 wheel"
+
+[reviewed."cadquery-ocp"]
+declared = "License :: OSI Approved :: Apache Software License"
+license = "Apache-2.0"
+audited_version = "7.9.3.1.1"
+evidence = "https://github.com/CadQuery/OCP/blob/7.9.3.1.1/LICENSE"
+source = "upstream license files of the bindings and of each bundled library"
+bundled = [
+    "FreeImage: GPL-2.0-only OR GPL-3.0-only OR FreeImage",
+    "FreeType: FTL OR GPL-2.0-or-later",
+    "LibRaw: LGPL-2.1-only OR CDDL-1.0",
+    "Microsoft C++ runtime: LicenseRef-Microsoft-VC-Redistributable",
+    "Microsoft OpenMP runtime: LicenseRef-Microsoft-VC-Redistributable",
+    "Open CASCADE Technology: LGPL-2.1-only WITH OCCT-exception-1.0",
+    "Zstandard: BSD-3-Clause OR GPL-2.0-only",
+]
+
+[reviewed."cadquery-ocp-proxy"]
+declared = "License :: OSI Approved :: Apache Software License"
+license = "Apache-2.0"
+audited_version = "7.9.3.1.1"
+evidence = "https://github.com/CadQuery/ocp-build-system/blob/v7.9.3.1.1/LICENSE"
+source = "upstream license file at the audited version"
+
+[reviewed."contourpy"]
+declared = "BSD-3-Clause"
+license = "BSD-3-Clause"
+audited_version = "1.4.0"
+evidence = "https://github.com/contourpy/contourpy"
+source = "license file in the contourpy 1.4.0 wheel"
+
+[reviewed."cycler"]
+declared = "License :: OSI Approved :: BSD License"
+license = "BSD-3-Clause"
+audited_version = "0.12.1"
+evidence = "https://github.com/matplotlib/cycler"
+source = "license file in the cycler 0.12.1 wheel"
+
+[reviewed."eedesigncore"]
+declared = "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)"
+license = "GPL-3.0-or-later"
+audited_version = "0.46.3"
+evidence = "https://github.com/eedesignpro/eedesigncore/blob/v0.46.3/LICENSE"
+source = "our own package; it ports KiCad C++ and ships KiCad newstroke font data"
+
+[reviewed."fonttools"]
+declared = "MIT"
+license = "MIT"
+audited_version = "4.68.0"
+evidence = "https://github.com/fonttools/fonttools"
+source = "license file in the fonttools 4.68.0 wheel"
+
+[reviewed."kiwisolver"]
+declared = "License :: OSI Approved :: BSD License"
+license = "BSD-3-Clause"
+audited_version = "1.5.1"
+evidence = "https://github.com/nucleic/kiwi"
+source = "license file in the kiwisolver 1.5.1 wheel"
+
+[reviewed."matplotlib"]
+declared = "License :: OSI Approved :: Python Software Foundation License"
+license = "LicenseRef-Matplotlib (PSF-based)"
+audited_version = "3.11.2"
+evidence = "https://github.com/matplotlib/matplotlib"
+source = "license file in the matplotlib 3.11.2 wheel"
+bundled = [
+    "FreeType: FTL OR GPL-2.0-or-later",
+    "Last Resort HE font: OFL-1.1",
+    "STIX fonts: OFL-1.1",
+]
+
+[reviewed."numpy"]
+declared = "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0"
+license = "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0"
+audited_version = "2.5.4"
+evidence = "https://github.com/numpy/numpy"
+source = "license file in the numpy 2.5.4 wheel"
+bundled = [
+    "GCC runtime: GPL-3.0-or-later WITH GCC-exception-3.1",
+    "Microsoft Visual C++ runtime msvcp140.dll: LicenseRef-Microsoft-VC-Redistributable",
+]
+
+[reviewed."packaging"]
+declared = "Apache-2.0 OR BSD-2-Clause"
+license = "Apache-2.0 OR BSD-2-Clause"
+audited_version = "26.4"
+evidence = "https://pypi.org/project/packaging/26.4/"
+source = "license file in the packaging 26.4 wheel"
+
+[reviewed."pcre2"]
+declared = "License :: OSI Approved :: BSD License"
+license = "BSD-3-Clause"
+audited_version = "0.7.1"
+evidence = "https://github.com/grtetrault/pcre2.py"
+source = "license file in the pcre2 0.7.1 wheel"
+
+[reviewed."pillow"]
+declared = "MIT-CMU"
+license = "MIT-CMU"
+audited_version = "12.3.0"
+evidence = "https://github.com/python-pillow/Pillow"
+source = "license file in the pillow 12.3.0 wheel"
+bundled = [
+    "FreeType: FTL OR GPL-2.0-or-later",
+]
+
+[reviewed."pyclipper"]
+declared = "License :: OSI Approved; License :: OSI Approved :: MIT License"
+license = "MIT"
+audited_version = "1.4.0"
+evidence = "https://github.com/fonttools/pyclipper"
+source = "license file in the pyclipper 1.4.0 wheel"
+
+[reviewed."pydantic"]
+declared = "MIT"
+license = "MIT"
+audited_version = "2.14.1"
+evidence = "https://github.com/pydantic/pydantic"
+source = "license file in the pydantic 2.14.1 wheel"
+
+[reviewed."pydantic-core"]
+declared = "MIT"
+license = "MIT"
+audited_version = "2.50.1"
+evidence = "https://github.com/pydantic/pydantic"
+source = "license file in the pydantic-core 2.50.1 wheel"
+bundled = [
+    "crate r-efi: MIT OR Apache-2.0 OR LGPL-2.1-or-later",
+]
+
+[reviewed."pyparsing"]
+declared = "MIT"
+license = "MIT"
+audited_version = "3.3.3"
+evidence = "https://github.com/pyparsing/pyparsing"
+source = "license file in the pyparsing 3.3.3 wheel"
+
+[reviewed."python-dateutil"]
+declared = "BSD-3-Clause"
+license = "Apache-2.0 AND BSD-3-Clause"
+audited_version = "3.0.0"
+evidence = "https://github.com/dateutil/dateutil"
+source = "license file in the python-dateutil 3.0.0 wheel"
+
+[reviewed."pyyaml"]
+declared = "License :: OSI Approved :: MIT License"
+license = "MIT"
+audited_version = "6.0.3"
+evidence = "https://github.com/yaml/pyyaml"
+source = "license file in the pyyaml 6.0.3 wheel"
+
+[reviewed."shapely"]
+declared = "BSD-3-Clause"
+license = "BSD-3-Clause"
+audited_version = "2.2.0"
+evidence = "https://github.com/shapely/shapely"
+source = "license file in the shapely 2.2.0 wheel"
+bundled = [
+    "GEOS: LGPL-2.1",
+    "Microsoft Visual C++ runtime msvcp140.dll: LicenseRef-Microsoft-VC-Redistributable",
+]
+
+[reviewed."typing-extensions"]
+declared = "PSF-2.0"
+license = "PSF-2.0"
+audited_version = "4.16.0"
+evidence = "https://github.com/python/typing_extensions"
+source = "license file in the typing-extensions 4.16.0 wheel"
+
+[reviewed."typing-inspection"]
+declared = "MIT"
+license = "MIT"
+audited_version = "0.4.4"
+evidence = "https://github.com/pydantic/typing-inspection"
+source = "license file in the typing-inspection 0.4.4 wheel"
+
+[reviewed."tzdata"]
+declared = "Apache-2.0"
+license = "Apache-2.0"
+audited_version = "2026.5"
+evidence = "https://github.com/python/tzdata"
+source = "license file in the tzdata 2026.5 wheel"
+
+[reviewed."vtk"]
+declared = "License :: OSI Approved :: BSD License"
+license = "BSD-3-Clause"
+audited_version = "9.6.2"
+evidence = "https://github.com/Kitware/VTK/blob/v9.6.2/Copyright.txt"
+source = "upstream license files of VTK and of each bundled library"
+bundled = [
+    "Eigen: MPL-2.0",
+    "FreeType, VTK copy: FTL OR GPL-2.0-or-later",
+    "GL2PS: LGPL-2.0-or-later OR GL2PS",
+    "Microsoft C++ runtime: LicenseRef-Microsoft-VC-Redistributable",
+]
+
+[reviewed."zstandard"]
+declared = "BSD-3-Clause"
+license = "BSD-3-Clause OR GPL-2.0-only"
+audited_version = "1.5.7"
+evidence = "https://github.com/facebook/zstd/blob/v1.5.7/README.md"
+source = "upstream license file at the audited version"
+bundled = [
+    "Zstandard C library: BSD-3-Clause OR GPL-2.0-only",
+    "zstd: BSD-3-Clause OR GPL-2.0-only",
+]
+
+[reviewed."zxing-cpp"]
+declared = "Apache-2.0"
+license = "Apache-2.0"
+audited_version = "3.1.1"
+evidence = "https://github.com/zxing-cpp/zxing-cpp"
+source = "license file in the zxing-cpp 3.1.1 wheel"
