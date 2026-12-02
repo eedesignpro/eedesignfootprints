@@ -7,6 +7,28 @@ This package tags as `v` and the version number, for example `v0.2.0`. This file
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-02
+
+### Changed
+
+- **Repeatable STEP Export: each STEP model is exported about 20 to 100 times faster,
+  and is still the same file on every run.** Open CASCADE 7.9 writes the same model with
+  different bytes on each run, for three reasons: the current time in the header; the
+  color groups in the order of a hash map keyed by memory address (`myMapCompMDGPR` in
+  `STEPCAFControl_Writer::Transfer`); and assembly occurrence ids from a counter that
+  runs for the whole process. `Assembly.to_step` now removes all three in the model
+  before it writes the file, so the file is written once.
+- **It replaces the Repeatable STEP Rewrite** that 0.1.0 to 0.3.1 used. That wrote the
+  file, read it back, copied each entity into a new model (about 1 ms per entity through
+  the Python binding) and wrote it again: about 2 s for a chip model and 44 s for the
+  largest QFN model, most of the build time. Repeatable STEP Export takes under 0.1 s for
+  a chip model and 0.35 s for the largest QFN model. A full library build on all cores
+  takes about 30 s instead of about 4 min.
+- **38 STEP files change in number spelling only.** The read-back wrote some values as
+  `0.1` where Open CASCADE writes `1.E-01`. Each value is the same number; no geometry
+  changes. A consumer that records file hashes sees these 38 files change once.
+- `make_step_reproducible(path)` remains for a STEP file written in another way.
+
 ## [0.3.1] - 2026-12-01
 
 ### Fixed

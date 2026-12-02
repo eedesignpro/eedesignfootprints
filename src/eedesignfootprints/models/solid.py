@@ -317,7 +317,7 @@ class Assembly:
     def to_step(self, path: Path | str) -> Path:
         """Write the assembly as STEP AP214, in millimeters, with names and colors.
 
-        Two runs write the same bytes: see `make_step_reproducible`.
+        Two runs write the same bytes: see `_make_reproducible`.
         """
         out = Path(path)
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -331,9 +331,9 @@ class Assembly:
         Interface_Static.SetCVal_s("xstep.cascade.unit", "MM")
         Interface_Static.SetCVal_s("write.step.unit", "MM")
         writer.Transfer(self._document(), STEPControl_StepModelType.STEPControl_AsIs)
+        _make_reproducible(writer.ChangeWriter().Model(), out)
         if writer.Write(str(out)) != IFSelect_ReturnStatus.IFSelect_RetDone:
             raise ValueError(f"Cannot write the STEP model {out}")
-        make_step_reproducible(out)
         return out
 
     def _document(self) -> TDocStd_Document:
@@ -363,55 +363,88 @@ class Assembly:
 
 
 def make_step_reproducible(path: Path | str) -> None:
-    """Rewrite a STEP file so that two runs of the same model give the same bytes.
+    """Rewrite an existing STEP file so that it has the bytes `Assembly.to_step` writes.
 
-    Open CASCADE writes the current time in the header, and the order of its color groups
-    changes between runs. This sets a fixed timestamp, numbers the assembly occurrences in
-    order, and writes the color groups in the order of the solids they color. Geometry and
-    color values do not change. Open CASCADE reads and writes the file; no text replacement
-    is used. The epoch is a reproducibility marker, not a manufacturing date.
+    `Assembly.to_step` makes its output reproducible before it writes, so it does not
+    call this. Use this only for a STEP file written in another way.
     """
     out = Path(path)
     reader = STEPControl_Reader()
     if reader.ReadFile(str(out)) != IFSelect_ReturnStatus.IFSelect_RetDone:
         raise ValueError(f"Cannot read the STEP model {out}")
-    header = APIHeaderSection_MakeHeader(reader.StepModel())
+    _make_reproducible(reader.StepModel(), out)
+    writer = STEPControl_Writer(reader.WS(), False)
+    if writer.Write(str(out)) != IFSelect_ReturnStatus.IFSelect_RetDone:
+        raise ValueError(f"Cannot write the STEP model {out} with a fixed timestamp")
+
+
+def _make_reproducible(model: StepData_StepModel, out: Path) -> None:
+    """Remove the three run-to-run differences from a STEP model before it is written.
+
+    Open CASCADE 7.9 writes the same model with different bytes on each run, for three
+    reasons. Each is fixed here, in the model, so the file is written once:
+
+    1. The header holds the current time. It is set to 1970-01-01T00:00:00, a
+       reproducibility marker, not a manufacturing date.
+    2. The color groups are written in the iteration order of a hash map keyed by shape
+       (`myMapCompMDGPR` in `STEPCAFControl_Writer::Transfer`), which follows memory
+       addresses. They are put in the order of the solids they color.
+    3. The assembly occurrence ids come from a counter that runs for the whole process,
+       so the second model built in one process gets other ids. They are numbered
+       from 1 in each model.
+
+    Geometry and color values do not change. `out` names the file in an error message.
+    """
+    header = APIHeaderSection_MakeHeader(model)
     header.SetTimeStamp(TCollection_HAsciiString("1970-01-01T00:00:00"))
-    source = reader.StepModel()
-    ordered = StepData_StepModel()
-    ordered.SetProtocol(source.Protocol())
-    headers = source.Header()
-    while headers.More():
-        ordered.AddHeaderEntity(headers.Value())
-        headers.Next()
+    count = model.NbEntities()
+    solid_number = {}
     presentations = []
-    entity_order = {}
-    in_presentations = False
+    first = count + 1
     occurrence = 0
-    for index in range(1, source.NbEntities() + 1):
-        entity = source.Value(index)
+    for number in range(1, count + 1):
+        entity = model.Value(number)
         if isinstance(entity, StepShape_ManifoldSolidBrep):
-            entity_order[entity] = index
+            solid_number[entity] = number
         if isinstance(entity, StepRepr_NextAssemblyUsageOccurrence):
             occurrence += 1
             entity.SetId(TCollection_HAsciiString(str(occurrence)))
         if isinstance(entity, StepVisual_MechanicalDesignGeometricPresentationRepresentation):
-            in_presentations = True
+            first = min(first, number)
             presentations.append(entity)
-        if not in_presentations:
-            ordered.AddEntity(entity)
-    # Open CASCADE color-group order can change between exports. Keep their
-    # referenced solid order instead. Its own graph traversal writes each
-    # group's color references without changing geometry or color values.
-    presentations.sort(key=lambda entity: entity_order[entity.ItemsValue(1).Item()])
+    if not presentations:
+        return
+    # Each color group follows the entities it uses that are not yet written, in the
+    # order of Open CASCADE's own graph traversal. The groups are moved in place, by
+    # entity number: adding entities one by one to a new model costs about 1 ms each
+    # through the Python binding.
+    presentations.sort(key=lambda entity: solid_number[entity.ItemsValue(1).Item()])
+    tail = {model.Value(number): number for number in range(first, count + 1)}
+    traversal = StepData_StepModel()
+    traversal.SetProtocol(model.Protocol())
     for presentation in presentations:
-        ordered.AddWithRefs(presentation)
-    if ordered.NbEntities() != source.NbEntities():
+        traversal.AddWithRefs(presentation)
+    wanted = []
+    for index in range(1, traversal.NbEntities() + 1):
+        number = tail.get(traversal.Value(index))
+        if number is not None:
+            wanted.append(number)
+    if sorted(wanted) != list(range(first, count + 1)):
         raise ValueError(f"The STEP model {out} contains unsupported entity groups")
-    reader.WS().SetModel(ordered)
-    writer = STEPControl_Writer(reader.WS(), False)
-    if writer.Write(str(out)) != IFSelect_ReturnStatus.IFSelect_RetDone:
-        raise ValueError(f"Cannot write the STEP model {out} with a fixed timestamp")
+    # Move runs of consecutive entities with one call each, because every call renumbers
+    # the whole model. A call cannot move a run by less than its own length.
+    current = list(range(first, count + 1))
+    position = 0
+    while position < len(wanted):
+        run = 1
+        while position + run < len(wanted) and wanted[position + run] == wanted[position] + run:
+            run += 1
+        index = current.index(wanted[position])
+        if index != position:
+            run = min(run, index - position)
+            model.ChangeOrder(first + index, first + position, run)
+            current[position:position] = [current.pop(index) for _ in range(run)]
+        position += run
 
 
 def _set_name(label: TDF_Label, name: str) -> None:
